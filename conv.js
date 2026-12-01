@@ -3,7 +3,14 @@
 const user = new Audio(), model = new Audio();
 const mute = { user: false, model: false };
 let graph = null, conv = null, playing = null;
-const state = { example: 0, model: 0, time: 0 };
+const state = { source: 0, example: 0, model: 0, time: 0 };
+// LLM-partner runs take turns with the model; the CANDOR replay is a recorded
+// person who keeps talking regardless of the model.
+const SOURCES = [
+  { label: "LLM 상대와 대화 (20분)", file: "agent.json", partner: "LLM 상대" },
+  { label: "CANDOR 녹음 재생 (60분)", file: "conversation.json", partner: "사람" },
+];
+const loaded = {};
 
 function mmss(seconds) {
   const m = Math.floor(seconds / 60), s = Math.floor(seconds % 60);
@@ -86,7 +93,7 @@ function buttons(id, labels, key) {
 function muteButtons() {
   const nav = document.getElementById("mute");
   nav.innerHTML = "";
-  for (const [key, label] of [["user", "사람 소리 (왼쪽)"], ["model", "모델 소리 (오른쪽)"]]) {
+  for (const [key, label] of [["user", "상대 소리 (왼쪽)"], ["model", "모델 소리 (오른쪽)"]]) {
     const b = el("button", "", `${mute[key] ? "🔇" : "🔊"} ${label}`);
     b.setAttribute("aria-selected", !mute[key]);
     b.addEventListener("click", () => {
@@ -98,8 +105,31 @@ function muteButtons() {
   }
 }
 
+function sourceButtons() {
+  const nav = document.getElementById("source");
+  nav.innerHTML = "";
+  SOURCES.forEach((source, i) => {
+    const b = el("button", "", source.label);
+    b.setAttribute("aria-selected", i === state.source);
+    b.addEventListener("click", () => {
+      Object.assign(state, { source: i, example: 0, model: 0, time: 0 });
+      load();
+    });
+    nav.append(b);
+  });
+}
+
+function load() {
+  const source = SOURCES[state.source];
+  loaded[source.file] ??= fetch(source.file).then(r => r.json());
+  loaded[source.file].then(c => { conv = c; render(); });
+}
+
 function render() {
   stop();
+  sourceButtons();
+  const partner = SOURCES[state.source].partner;
+  state.time = Math.min(state.time, conv.times_min.length - 1);
   const example = conv.examples[state.example];
   state.model = Math.min(state.model, example.models.length - 1);
   buttons("tabs", conv.examples.map(e => e.label), "example");
@@ -110,7 +140,6 @@ function render() {
   const group = example.models[state.model];
   const minute = conv.times_min[state.time];
   const from = minute * 60, to = from + conv.window_s;
-  const userSaid = example.user.filter(([t]) => t >= from && t < to).map(([t, text]) => ({ t, text, who: "user" }));
   const main = document.getElementById("chat");
   main.innerHTML = "";
 
@@ -118,7 +147,9 @@ function render() {
     const node = el("section", "column");
     const head = el("div", "column-head");
     head.append(el("h2", "", row.setting));
-    const column = { from, bubbles: [], userClip: example.user_audio[minute], modelClip: row.audio[minute] };
+    // Agent runs carry their own partner per row; CANDOR shares one recording.
+    const userClip = (row.user_audio || example.user_audio)[minute];
+    const column = { from, bubbles: [], userClip, modelClip: row.audio[minute] };
     if (column.modelClip && column.userClip) {
       column.button = el("button", "listen", "▶ 2분 함께 듣기");
       column.button.addEventListener("click", () => {
@@ -135,10 +166,12 @@ function render() {
     if (row.end_s <= from) {
       body.append(el("p", "empty", `run 종료 (${mmss(row.end_s)}에 끝남)`));
     } else {
+      const userSaid = (row.user || example.user).filter(([t]) => t >= from && t < to)
+        .map(([t, text]) => ({ t, text, who: "user" }));
       const said = row.utterances.filter(([t]) => t >= from && t < to).map(([t, text]) => ({ t, text, who: "model" }));
       for (const item of [...userSaid, ...said].sort((a, b) => a.t - b.t)) {
         const bubble = el("div", `bubble ${item.who}`);
-        bubble.append(el("span", "who", `${item.who === "user" ? "사람" : group.model} · ${mmss(item.t)}`));
+        bubble.append(el("span", "who", `${item.who === "user" ? partner : group.model} · ${mmss(item.t)}`));
         bubble.append(el("p", "", item.text));
         if (column.button) {
           bubble.classList.add("seek");
@@ -156,4 +189,4 @@ function render() {
   }
 }
 
-fetch("conversation.json").then(r => r.json()).then(c => { conv = c; render(); });
+load();
