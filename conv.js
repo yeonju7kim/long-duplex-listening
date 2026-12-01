@@ -4,10 +4,9 @@ const user = new Audio(), model = new Audio();
 const mute = { user: false, model: false };
 let graph = null, conv = null, playing = null;
 const state = { source: 0, example: 0, model: 0, time: 0 };
-// Only the LLM-partner runs: they take turns with the model, whereas the CANDOR
-// replay (conversation.json) is a recorded person who keeps talking regardless.
+// The 20-min package replays (long_duplex_20min_n3): a recorded CANDOR partner.
 const SOURCES = [
-  { label: "LLM 상대와 대화 (20분)", file: "agent.json?v=12021200", partner: "LLM 상대" },
+  { label: "녹음된 대화 (20분)", file: "full.json?v=12021300", partner: "상대 (녹음)" },
 ];
 const loaded = {};
 
@@ -147,7 +146,7 @@ function render() {
     const node = el("section", "column");
     const head = el("div", "column-head");
     head.append(el("h2", "", row.setting));
-    // Agent runs carry their own partner per row; CANDOR shares one recording.
+    // The partner is one recording shared by every run of the conversation.
     const userClip = (row.user_audio || example.user_audio)[minute];
     const column = { from, bubbles: [], userClip, modelClip: row.audio[minute] };
     if (column.modelClip && column.userClip) {

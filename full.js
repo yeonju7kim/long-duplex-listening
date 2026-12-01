@@ -38,7 +38,7 @@ function start(example, model, row) {
   connect();
   const at = audio.src ? audio.currentTime : 0;
   current = { example, model, row };
-  audio.src = row.audio;
+  audio.src = row.full;
   audio.addEventListener("loadedmetadata", () => {
     audio.currentTime = at < audio.duration - 1 ? at : 0;  // a shorter run restarts
     audio.play();
@@ -138,4 +138,4 @@ function render() {
 }
 
 muteButtons();
-fetch("full.json?v=12021200").then(r => r.json()).then(d => { data = d; render(); });
+fetch("full.json?v=12021300").then(r => r.json()).then(d => { data = d; render(); });
