@@ -4,11 +4,10 @@ const user = new Audio(), model = new Audio();
 const mute = { user: false, model: false };
 let graph = null, conv = null, playing = null;
 const state = { source: 0, example: 0, model: 0, time: 0 };
-// LLM-partner runs take turns with the model; the CANDOR replay is a recorded
-// person who keeps talking regardless of the model.
+// Only the LLM-partner runs: they take turns with the model, whereas the CANDOR
+// replay (conversation.json) is a recorded person who keeps talking regardless.
 const SOURCES = [
   { label: "LLM 상대와 대화 (20분)", file: "agent.json", partner: "LLM 상대" },
-  { label: "CANDOR 녹음 재생 (60분)", file: "conversation.json", partner: "사람" },
 ];
 const loaded = {};
 
@@ -108,6 +107,7 @@ function muteButtons() {
 function sourceButtons() {
   const nav = document.getElementById("source");
   nav.innerHTML = "";
+  if (SOURCES.length < 2) return;
   SOURCES.forEach((source, i) => {
     const b = el("button", "", source.label);
     b.setAttribute("aria-selected", i === state.source);
