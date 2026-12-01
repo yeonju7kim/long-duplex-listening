@@ -1,5 +1,8 @@
-const audio = new Audio();
-let conv = null, clips = null;
+// The user and model clips share the run's timeline, so playing them together
+// replays the conversation. The user clip is the clock; the model clip follows.
+const user = new Audio(), model = new Audio();
+const mute = { user: false, model: false };
+let graph = null, conv = null, playing = null;
 const state = { example: 0, model: 0, time: 0 };
 
 function mmss(seconds) {
@@ -13,6 +16,62 @@ function el(tag, cls, text) {
   return node;
 }
 
+// Pan the user left and the model right so overlapping speech stays separable.
+function connect() {
+  if (graph) return graph.context.resume();
+  const context = new AudioContext();
+  graph = { context };
+  for (const [key, audio, pan] of [["user", user, -0.6], ["model", model, 0.6]]) {
+    const gain = context.createGain();
+    gain.gain.value = mute[key] ? 0 : 1;
+    context.createMediaElementSource(audio)
+      .connect(new StereoPannerNode(context, { pan })).connect(gain).connect(context.destination);
+    graph[key] = gain;
+  }
+}
+
+function stop() {
+  user.pause(); model.pause();
+  if (playing) playing.button.textContent = "▶ 2분 함께 듣기";
+  document.querySelectorAll(".bubble.now").forEach(b => b.classList.remove("now"));
+  playing = null;
+}
+
+function play(column, offset) {
+  connect();
+  if (playing !== column) {
+    stop();
+    user.src = column.userClip;
+    model.src = column.modelClip;
+    playing = column;
+  }
+  user.currentTime = model.currentTime = offset;
+  user.play(); model.play();
+}
+
+function tick() {
+  if (!playing) return;
+  const offset = user.currentTime;
+  if (!model.ended && Math.abs(model.currentTime - offset) > 0.3 && offset < model.duration) {
+    model.currentTime = offset;
+  }
+  playing.button.textContent = `⏸ ${mmss(offset)} / ${mmss(conv.window_s)}`;
+  const now = playing.from + offset;
+  for (const who of ["user", "model"]) {
+    const said = playing.bubbles.filter(b => b.who === who && b.t <= now);
+    const last = said[said.length - 1];
+    const current = last && now - last.t < 15 ? last : null;
+    playing.bubbles.forEach(b => b.who === who && b !== current && b.node.classList.remove("now"));
+    if (current && !current.node.classList.contains("now")) {
+      current.node.classList.add("now");
+      const box = current.node.parentElement;  // follow along inside the column only
+      box.scrollTop = current.node.offsetTop - box.offsetTop - box.clientHeight / 3;
+    }
+  }
+}
+user.addEventListener("timeupdate", () => { if (!user.paused) tick(); });
+user.addEventListener("ended", stop);
+
 function buttons(id, labels, key) {
   const nav = document.getElementById(id);
   nav.innerHTML = "";
@@ -24,63 +83,77 @@ function buttons(id, labels, key) {
   });
 }
 
-function clipFor(sampleId, model, setting, minute) {
-  const example = clips.conversations.find(c => c.sample_id === sampleId);
-  const m = example && example.models.find(x => x.model === model);
-  const row = m && m.rows.find(r => r.setting === setting);
-  return row && row.cells.find(c => c.minute === minute && c.file);
+function muteButtons() {
+  const nav = document.getElementById("mute");
+  nav.innerHTML = "";
+  for (const [key, label] of [["user", "사람 소리 (왼쪽)"], ["model", "모델 소리 (오른쪽)"]]) {
+    const b = el("button", "", `${mute[key] ? "🔇" : "🔊"} ${label}`);
+    b.setAttribute("aria-selected", !mute[key]);
+    b.addEventListener("click", () => {
+      mute[key] = !mute[key];
+      if (graph) graph[key].gain.value = mute[key] ? 0 : 1;
+      muteButtons();
+    });
+    nav.append(b);
+  }
 }
 
 function render() {
-  audio.pause();
+  stop();
   const example = conv.examples[state.example];
   state.model = Math.min(state.model, example.models.length - 1);
   buttons("tabs", conv.examples.map(e => e.label), "example");
   buttons("models", example.models.map(m => m.model), "model");
   buttons("times", conv.times_min.map(t => `${t}분`), "time");
+  muteButtons();
 
-  const model = example.models[state.model];
+  const group = example.models[state.model];
   const minute = conv.times_min[state.time];
   const from = minute * 60, to = from + conv.window_s;
-  const user = example.user.filter(([t]) => t >= from && t < to).map(([t, text]) => ({ t, text, who: "user" }));
+  const userSaid = example.user.filter(([t]) => t >= from && t < to).map(([t, text]) => ({ t, text, who: "user" }));
   const main = document.getElementById("chat");
   main.innerHTML = "";
 
-  for (const row of model.rows) {
-    const column = el("section", "column");
+  for (const row of group.rows) {
+    const node = el("section", "column");
     const head = el("div", "column-head");
     head.append(el("h2", "", row.setting));
-    const clip = clipFor(example.sample_id, model.model, row.setting, minute);
-    if (clip) {
-      const play = el("button", "listen", `▶ 이 시점 15초 듣기 (${mmss(clip.start_s)})`);
-      play.addEventListener("click", () => {
-        if (!audio.paused && audio.dataset.src === clip.file) { audio.pause(); return; }
-        audio.src = audio.dataset.src = clip.file;
-        audio.play();
+    const column = { from, bubbles: [], userClip: example.user_audio[minute], modelClip: row.audio[minute] };
+    if (column.modelClip && column.userClip) {
+      column.button = el("button", "listen", "▶ 2분 함께 듣기");
+      column.button.addEventListener("click", () => {
+        if (playing === column && !user.paused) {
+          user.pause(); model.pause();
+          column.button.textContent = `▶ ${mmss(user.currentTime)}부터 이어 듣기`;
+        } else play(column, playing === column ? user.currentTime : 0);
       });
-      head.append(play);
+      head.append(column.button);
     }
-    column.append(head);
+    node.append(head);
 
     const body = el("div", "messages");
     if (row.end_s <= from) {
       body.append(el("p", "empty", `run 종료 (${mmss(row.end_s)}에 끝남)`));
     } else {
       const said = row.utterances.filter(([t]) => t >= from && t < to).map(([t, text]) => ({ t, text, who: "model" }));
-      const merged = [...user, ...said].sort((a, b) => a.t - b.t);
-      for (const item of merged) {
+      for (const item of [...userSaid, ...said].sort((a, b) => a.t - b.t)) {
         const bubble = el("div", `bubble ${item.who}`);
-        bubble.append(el("span", "who", `${item.who === "user" ? "사람" : model.model} · ${mmss(item.t)}`));
+        bubble.append(el("span", "who", `${item.who === "user" ? "사람" : group.model} · ${mmss(item.t)}`));
         bubble.append(el("p", "", item.text));
+        if (column.button) {
+          bubble.classList.add("seek");
+          bubble.title = "여기서부터 듣기";
+          bubble.addEventListener("click", () => play(column, Math.max(0, item.t - from - 0.5)));
+        }
+        column.bubbles.push({ ...item, node: bubble });
         body.append(bubble);
       }
       if (!said.length) body.append(el("p", "empty", "이 2분 동안 모델이 아무 말도 하지 않았습니다."));
       if (row.end_s < to) body.append(el("p", "empty", `run이 ${mmss(row.end_s)}에 끝났습니다.`));
     }
-    column.append(body);
-    main.append(column);
+    node.append(body);
+    main.append(node);
   }
 }
 
-Promise.all([fetch("conversation.json").then(r => r.json()), fetch("data.json").then(r => r.json())])
-  .then(([c, d]) => { conv = c; clips = d; render(); });
+fetch("conversation.json").then(r => r.json()).then(c => { conv = c; render(); });
