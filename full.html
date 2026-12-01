@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Duplex Full Replays</title>
+<link rel="stylesheet" href="style.css?v=12021200">
+</head>
+<body>
+<header>
+  <p class="pages"><a href="index.html">소리 듣기</a> · <a href="conversation.html">대화 내용 보기</a> · <b>20분 전체 듣기</b></p>
+  <h1>20분 대화를 처음부터 끝까지</h1>
+  <p class="lead">
+    실제 사람 대화(CANDOR) 3개의 앞 20분을 각 모델에게 들려준 녹음 전체입니다.
+    <b>설정 버튼을 바꿔 누르면 같은 시각에서 이어 들려주므로</b>, 같은 순간의 설정별 차이를 바로 비교할 수 있습니다.
+  </p>
+  <ul class="how">
+    <li>왼쪽 귀는 녹음된 사람(상대), 오른쪽 귀는 모델입니다. 아래 막대에서 한쪽만 끌 수 있습니다.</li>
+    <li>상대는 녹음된 사람이라 모델 말에 반응하지 않고 계속 말합니다.</li>
+    <li>짧게 끝난 run(Lychee-FD 3–6분, Raon 약 5분, BayLing 기본 17.5분)은 원래 그 지점에서 멈춘 것입니다.</li>
+  </ul>
+  <details class="legend">
+    <summary>설정 이름이 뜻하는 것</summary>
+    <dl>
+      <dt>Baseline</dt><dd>원래 모델 그대로</dd>
+      <dt>IAP</dt><dd>대화 맨 처음 프레임을 attention에 계속 남겨 두는 방법 (attention sink 고정)</dd>
+      <dt>DRP</dt><dd>최근에 쓴 단어를 덜 쓰게 하는 반복 억제</dd>
+      <dt>IAP+DRP+</dt><dd>IAP + DRP인데, 모델이 거의 안 쓸 단어까지 억지로 고르지 않게 고친 새 버전</dd>
+      <dt>IAP+DRP (MiniCPM, BayLing)</dt><dd>각 모델에 맞춘 기존 반복 억제 설정 (DRP+와는 다름)</dd>
+    </dl>
+  </details>
+</header>
+
+<nav id="tabs" aria-label="대화 선택"></nav>
+<main id="runs"></main>
+
+<div id="player" class="player" hidden>
+  <div class="player-row">
+    <button id="toggle" class="big" aria-label="재생/일시정지">▶</button>
+    <button id="back" title="10초 뒤로">−10s</button>
+    <button id="ahead" title="10초 앞으로">+10s</button>
+    <span id="now" class="now-label"></span>
+    <span id="clock" class="clock"></span>
+  </div>
+  <input id="seek" type="range" min="0" max="1200" step="1" value="0" aria-label="재생 위치">
+  <div class="player-row small">
+    <span id="jumps"></span>
+    <span id="mute"></span>
+  </div>
+</div>
+<script src="full.js?v=12021200"></script>
+</body>
+</html>
