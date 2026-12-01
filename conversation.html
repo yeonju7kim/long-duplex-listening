@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Duplex Conversations</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="pages"><a href="index.html">소리 듣기</a> · <b>대화 내용 보기</b></p>
+  <h1>사람이 이렇게 말하자, 모델은 이렇게 답했다</h1>
+  <p class="lead">
+    같은 대화의 같은 시점 2분 동안 <b>사람(입력)</b>이 한 말과 <b>모델</b>이 한 말을 시간순으로 보여줍니다.
+    시점을 0분 → 55분으로 바꿔 가며 대답이 어떻게 변하는지 보세요.
+  </p>
+  <ul class="how">
+    <li>모델 글자는 모델 자신이 낸 텍스트입니다. 실제 소리는 <b>▶ 이 시점 15초 듣기</b>로 확인할 수 있습니다.</li>
+    <li>run이 그 시점 전에 끝난 모델(BayLing 기본 17.5분, Raon 약 5분 등)은 "run 종료"로 표시됩니다.</li>
+  </ul>
+</header>
+
+<nav id="tabs" aria-label="예시 선택"></nav>
+<nav id="models" class="sub" aria-label="모델 선택"></nav>
+<nav id="times" class="sub" aria-label="시점 선택"></nav>
+<main id="chat" class="columns"></main>
+<script src="conv.js"></script>
+</body>
+</html>

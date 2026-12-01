@@ -80,3 +80,27 @@ th.setting .chain {
 .export button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
 .export button.secondary { background: transparent; color: var(--accent); }
 #count { color: var(--muted); font-size: 0.9rem; }
+
+/* page switcher and conversation page */
+.pages { margin: 0 0 10px; color: var(--muted); }
+.pages a { color: var(--accent); }
+nav.sub { padding-top: 8px; }
+nav.sub button { padding: 5px 11px; font-size: 0.9rem; }
+.columns {
+  max-width: 1240px; margin: 16px auto 40px; padding: 0 16px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;
+}
+.column { background: var(--card); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; min-width: 0; }
+.column-head { padding: 12px 12px 8px; border-bottom: 1px solid var(--line); }
+.column-head h2 { font-size: 1rem; margin: 0 0 6px; }
+.listen {
+  font: inherit; font-size: 0.8rem; padding: 3px 9px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent);
+}
+.messages { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; max-height: 70vh; overflow-y: auto; }
+.bubble { border-radius: 10px; padding: 6px 10px; max-width: 92%; }
+.bubble p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.bubble .who { font-size: 0.72rem; color: var(--muted); }
+.bubble.user { align-self: flex-start; background: var(--quiet-bg); }
+.bubble.model { align-self: flex-end; background: var(--accent-soft); }
+.empty { color: var(--muted); font-size: 0.85rem; margin: 4px 0; }
