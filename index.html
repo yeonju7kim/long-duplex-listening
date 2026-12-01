@@ -28,6 +28,7 @@
       <dt>DRP</dt><dd>최근에 쓴 단어를 덜 쓰게 하는 반복 억제</dd>
       <dt>IAP+DRP</dt><dd>둘을 함께 쓴 논문 방법</dd>
       <dt>IAP+DRP+</dt><dd>DRP가 모델이 거의 안 쓸 단어까지 억지로 고르지 않게 고친 새 버전</dd>
+      <dt>BayLing IAP+DRP</dt><dd>최근 180초 + 맨 처음 프레임만 보는 창, 반복 억제 1.5 (최근 64개)</dd>
       <dt>IAP+safeguard (paper)</dt><dd>MiniCPM에서 논문에 실은 설정 (IAP + 무음 방지, 단어 반복 억제는 끔)</dd>
     </dl>
   </details>
@@ -39,7 +40,9 @@
 <section class="footer">
   <p class="note">
     Lychee-FD는 저장된 run이 3–6분이라 앞쪽 칸만 있습니다.
-    BayLing-Duplex와 Raon은 텍스트만 저장되어 있어 아직 들을 수 없습니다.
+    BayLing-Duplex와 Raon은 원래 run에 소리가 저장되지 않아, 같은 설정으로 다시 돌려 소리를 저장했습니다
+    (BayLing은 논문 run과 글자가 프레임 단위로 똑같습니다).
+    BayLing 기본은 17.5분에서 context가 가득 차 끝나고, Raon은 약 5분에 cache가 가득 차기 직전 멈춥니다.
   </p>
   <div class="export">
     <label>이름 <input id="rater" placeholder="예: yeonju"></label>

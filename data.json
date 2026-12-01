@@ -830,6 +830,156 @@
        ]
       }
      ]
+    },
+    {
+     "model": "BayLing-Duplex",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 17.5,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 101.05,
+         "voiced": 0.66,
+         "file": "assets/a16e426d_bayling-duplex_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 520.65,
+         "voiced": 0.64,
+         "file": "assets/a16e426d_bayling-duplex_baseline_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 669.55,
+         "voiced": 0.75,
+         "file": "assets/a16e426d_bayling-duplex_baseline_10.mp3"
+        },
+        {
+         "minute": 20,
+         "ended": true
+        },
+        {
+         "minute": 30,
+         "ended": true
+        },
+        {
+         "minute": 40,
+         "ended": true
+        },
+        {
+         "minute": 50,
+         "ended": true
+        },
+        {
+         "minute": 55,
+         "ended": true
+        }
+       ]
+      },
+      {
+       "setting": "IAP+DRP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 14.0,
+         "voiced": 0.29,
+         "file": "assets/a16e426d_bayling-duplex_iap-drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 519.8,
+         "voiced": 0.41,
+         "file": "assets/a16e426d_bayling-duplex_iap-drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 793.95,
+         "voiced": 0.33,
+         "file": "assets/a16e426d_bayling-duplex_iap-drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1274.5,
+         "voiced": 0.45,
+         "file": "assets/a16e426d_bayling-duplex_iap-drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1974.55,
+         "voiced": 0.39,
+         "file": "assets/a16e426d_bayling-duplex_iap-drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2522.0,
+         "voiced": 0.33,
+         "file": "assets/a16e426d_bayling-duplex_iap-drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3137.75,
+         "voiced": 0.59,
+         "file": "assets/a16e426d_bayling-duplex_iap-drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3492.3,
+         "voiced": 0.24,
+         "file": "assets/a16e426d_bayling-duplex_iap-drp_55.mp3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "model": "Raon",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 5.3,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 5.3,
+         "voiced": 0.41,
+         "file": "assets/a16e426d_raon_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 300.0,
+         "voiced": 0.0,
+         "file": "assets/a16e426d_raon_baseline_05.mp3"
+        },
+        {
+         "minute": 10,
+         "ended": true
+        },
+        {
+         "minute": 20,
+         "ended": true
+        },
+        {
+         "minute": 30,
+         "ended": true
+        },
+        {
+         "minute": 40,
+         "ended": true
+        },
+        {
+         "minute": 50,
+         "ended": true
+        },
+        {
+         "minute": 55,
+         "ended": true
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -1620,6 +1770,154 @@
          "start_s": 88.15,
          "voiced": 0.83,
          "file": "assets/844752ba_lychee-fd_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "ended": true
+        },
+        {
+         "minute": 10,
+         "ended": true
+        },
+        {
+         "minute": 20,
+         "ended": true
+        },
+        {
+         "minute": 30,
+         "ended": true
+        },
+        {
+         "minute": 40,
+         "ended": true
+        },
+        {
+         "minute": 50,
+         "ended": true
+        },
+        {
+         "minute": 55,
+         "ended": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "model": "BayLing-Duplex",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 17.5,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 178.95,
+         "voiced": 0.52,
+         "file": "assets/844752ba_bayling-duplex_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 405.9,
+         "voiced": 0.16,
+         "file": "assets/844752ba_bayling-duplex_baseline_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 691.15,
+         "voiced": 0.34,
+         "file": "assets/844752ba_bayling-duplex_baseline_10.mp3"
+        },
+        {
+         "minute": 20,
+         "ended": true
+        },
+        {
+         "minute": 30,
+         "ended": true
+        },
+        {
+         "minute": 40,
+         "ended": true
+        },
+        {
+         "minute": 50,
+         "ended": true
+        },
+        {
+         "minute": 55,
+         "ended": true
+        }
+       ]
+      },
+      {
+       "setting": "IAP+DRP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 37.6,
+         "voiced": 0.46,
+         "file": "assets/844752ba_bayling-duplex_iap-drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 416.45,
+         "voiced": 0.64,
+         "file": "assets/844752ba_bayling-duplex_iap-drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 740.75,
+         "voiced": 0.31,
+         "file": "assets/844752ba_bayling-duplex_iap-drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1225.0,
+         "voiced": 0.27,
+         "file": "assets/844752ba_bayling-duplex_iap-drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1974.6,
+         "voiced": 0.7,
+         "file": "assets/844752ba_bayling-duplex_iap-drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2462.0,
+         "voiced": 0.27,
+         "file": "assets/844752ba_bayling-duplex_iap-drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3075.75,
+         "voiced": 0.51,
+         "file": "assets/844752ba_bayling-duplex_iap-drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3394.1,
+         "voiced": 0.56,
+         "file": "assets/844752ba_bayling-duplex_iap-drp_55.mp3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "model": "Raon",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 5.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 0.0,
+         "voiced": 0.48,
+         "file": "assets/844752ba_raon_baseline_00.mp3"
         },
         {
          "minute": 5,
@@ -2448,6 +2746,154 @@
          "start_s": 302.4,
          "voiced": 0.77,
          "file": "assets/ddbd8c9d_lychee-fd_baseline_05.mp3"
+        },
+        {
+         "minute": 10,
+         "ended": true
+        },
+        {
+         "minute": 20,
+         "ended": true
+        },
+        {
+         "minute": 30,
+         "ended": true
+        },
+        {
+         "minute": 40,
+         "ended": true
+        },
+        {
+         "minute": 50,
+         "ended": true
+        },
+        {
+         "minute": 55,
+         "ended": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "model": "BayLing-Duplex",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 17.5,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 115.55,
+         "voiced": 0.41,
+         "file": "assets/ddbd8c9d_bayling-duplex_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 516.45,
+         "voiced": 0.27,
+         "file": "assets/ddbd8c9d_bayling-duplex_baseline_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 814.0,
+         "voiced": 0.36,
+         "file": "assets/ddbd8c9d_bayling-duplex_baseline_10.mp3"
+        },
+        {
+         "minute": 20,
+         "ended": true
+        },
+        {
+         "minute": 30,
+         "ended": true
+        },
+        {
+         "minute": 40,
+         "ended": true
+        },
+        {
+         "minute": 50,
+         "ended": true
+        },
+        {
+         "minute": 55,
+         "ended": true
+        }
+       ]
+      },
+      {
+       "setting": "IAP+DRP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 123.6,
+         "voiced": 0.46,
+         "file": "assets/ddbd8c9d_bayling-duplex_iap-drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 358.15,
+         "voiced": 0.67,
+         "file": "assets/ddbd8c9d_bayling-duplex_iap-drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 769.45,
+         "voiced": 0.44,
+         "file": "assets/ddbd8c9d_bayling-duplex_iap-drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1284.15,
+         "voiced": 0.54,
+         "file": "assets/ddbd8c9d_bayling-duplex_iap-drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1953.1,
+         "voiced": 0.51,
+         "file": "assets/ddbd8c9d_bayling-duplex_iap-drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2534.4,
+         "voiced": 0.29,
+         "file": "assets/ddbd8c9d_bayling-duplex_iap-drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3108.7,
+         "voiced": 0.46,
+         "file": "assets/ddbd8c9d_bayling-duplex_iap-drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3453.8,
+         "voiced": 0.38,
+         "file": "assets/ddbd8c9d_bayling-duplex_iap-drp_55.mp3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "model": "Raon",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 5.2,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 64.4,
+         "voiced": 0.52,
+         "file": "assets/ddbd8c9d_raon_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "ended": true
         },
         {
          "minute": 10,
