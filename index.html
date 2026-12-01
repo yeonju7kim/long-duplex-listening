@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Duplex Listening</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>긴 대화에서 목소리가 어떻게 무너지나</h1>
+  <p class="lead">
+    실제 사람 대화(CANDOR)를 모델에게 최대 60분 동안 들려주고, 모델이 한 말만 잘라 모았습니다.
+    <b>한 줄을 왼쪽(0분)에서 오른쪽(55분)으로 들으며 언제부터 목소리가 이상해지는지</b> 들어 보세요.
+  </p>
+  <ul class="how">
+    <li>각 칸은 그 시점부터 4분 안에서 모델이 가장 많이 말한 <b>15초</b>입니다. 칸 아래 시각이 실제 위치입니다.</li>
+    <li>상대방(사람) 목소리는 빠져 있고 모델 목소리만 있습니다.</li>
+    <li><span class="tag quiet">거의 무음</span>은 그 4분 동안 모델이 거의 말하지 않았다는 뜻입니다. 이것도 붕괴의 한 형태입니다.</li>
+    <li>칸 아래 <b>정상 · 이상 · 붕괴</b>를 눌러 판단을 남기면 이 브라우저에 저장되고, 맨 아래에서 CSV로 받을 수 있습니다.</li>
+  </ul>
+  <details class="legend">
+    <summary>설정 이름이 뜻하는 것</summary>
+    <dl>
+      <dt>Baseline</dt><dd>원래 모델 그대로</dd>
+      <dt>IAP</dt><dd>대화 맨 처음 프레임을 attention에 계속 남겨 두는 방법 (attention sink 고정)</dd>
+      <dt>DRP</dt><dd>최근에 쓴 단어를 덜 쓰게 하는 반복 억제</dd>
+      <dt>IAP+DRP</dt><dd>둘을 함께 쓴 논문 방법</dd>
+      <dt>IAP+DRP+</dt><dd>DRP가 모델이 거의 안 쓸 단어까지 억지로 고르지 않게 고친 새 버전</dd>
+      <dt>IAP+safeguard (paper)</dt><dd>MiniCPM에서 논문에 실은 설정 (IAP + 무음 방지, 단어 반복 억제는 끔)</dd>
+    </dl>
+  </details>
+</header>
+
+<nav id="tabs" aria-label="예시 선택"></nav>
+<main id="content"></main>
+
+<section class="footer">
+  <p class="note">
+    Lychee-FD는 저장된 run이 3–6분이라 앞쪽 칸만 있습니다.
+    BayLing-Duplex와 Raon은 텍스트만 저장되어 있어 아직 들을 수 없습니다.
+  </p>
+  <div class="export">
+    <label>이름 <input id="rater" placeholder="예: yeonju"></label>
+    <button id="download">내 판단 CSV 저장</button>
+    <button id="clear" class="secondary">판단 지우기</button>
+    <span id="count"></span>
+  </div>
+</section>
+<script src="app.js"></script>
+</body>
+</html>

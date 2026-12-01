@@ -1,0 +1,82 @@
+:root {
+  --bg: #fafaf8; --card: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e4e4e0;
+  --accent: #2f5bd3; --accent-soft: #e8eefc;
+  --ok: #2e8b57; --warn: #c98a00; --bad: #c0392b; --quiet-bg: #f1f1ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161618; --card: #1f1f22; --text: #ececee; --muted: #9a9aa2; --line: #33333a;
+    --accent: #7f9cff; --accent-soft: #263055;
+    --ok: #4cc38a; --warn: #e3b341; --bad: #ff6b5e; --quiet-bg: #2a2a2e;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161618; --card: #1f1f22; --text: #ececee; --muted: #9a9aa2; --line: #33333a;
+  --accent: #7f9cff; --accent-soft: #263055;
+  --ok: #4cc38a; --warn: #e3b341; --bad: #ff6b5e; --quiet-bg: #2a2a2e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+header, nav, main, .footer { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 28px; }
+h1 { font-size: 1.6rem; margin: 0 0 8px; }
+.lead { margin: 0 0 10px; }
+.how { margin: 0 0 12px; padding-left: 20px; color: var(--muted); }
+.how b { color: var(--text); }
+.legend { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.legend summary { cursor: pointer; font-weight: 600; }
+.legend dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 10px 0 2px; }
+.legend dt { font-weight: 600; }
+.legend dd { margin: 0; color: var(--muted); }
+
+nav { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 4px; }
+nav button {
+  border: 1px solid var(--line); background: var(--card); color: var(--text);
+  padding: 7px 14px; border-radius: 999px; font: inherit; cursor: pointer;
+}
+nav button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+section.model {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  margin: 16px 0; padding: 14px 14px 6px;
+}
+section.model h2 { font-size: 1.15rem; margin: 0 0 10px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 900px; }
+th, td { padding: 6px 4px; text-align: center; vertical-align: top; }
+thead th { font-size: 0.85rem; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); }
+tbody tr + tr td, tbody tr + tr th { border-top: 1px solid var(--line); }
+th.setting { text-align: left; width: 150px; font-weight: 600; padding-right: 10px; }
+th.setting .chain {
+  display: block; margin-top: 4px; font-size: 0.78rem; font-weight: 500; color: var(--accent);
+  background: none; border: 0; padding: 0; cursor: pointer;
+}
+.cell { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.play {
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--accent-soft); color: var(--accent); font-size: 15px; cursor: pointer;
+}
+.play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+.when { font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tag { font-size: 0.7rem; border-radius: 4px; padding: 0 5px; }
+.tag.quiet { background: var(--quiet-bg); color: var(--muted); border: 1px solid var(--line); }
+.ended { font-size: 0.75rem; color: var(--muted); padding-top: 12px; }
+.rate { display: flex; gap: 2px; }
+.rate button {
+  font: inherit; font-size: 0.68rem; padding: 1px 4px; border-radius: 4px; cursor: pointer;
+  border: 1px solid var(--line); background: transparent; color: var(--muted);
+}
+.rate button.on[data-v="정상"] { background: var(--ok); border-color: var(--ok); color: #fff; }
+.rate button.on[data-v="이상"] { background: var(--warn); border-color: var(--warn); color: #fff; }
+.rate button.on[data-v="붕괴"] { background: var(--bad); border-color: var(--bad); color: #fff; }
+
+.footer { padding-bottom: 40px; }
+.note { color: var(--muted); }
+.export { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.export input { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--text); }
+.export button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.export button.secondary { background: transparent; color: var(--accent); }
+#count { color: var(--muted); font-size: 0.9rem; }

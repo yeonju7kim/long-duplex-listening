@@ -1,0 +1,2483 @@
+{
+ "times_min": [
+  0,
+  5,
+  10,
+  20,
+  30,
+  40,
+  50,
+  55
+ ],
+ "clip_s": 15.0,
+ "conversations": [
+  {
+   "label": "예시 1",
+   "sample_id": "a16e426d",
+   "models": [
+    {
+     "model": "Moshi",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 72.2,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 7.85,
+         "voiced": 0.37,
+         "file": "assets/a16e426d_moshi_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 497.85,
+         "voiced": 0.36,
+         "file": "assets/a16e426d_moshi_baseline_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 637.45,
+         "voiced": 0.01,
+         "file": "assets/a16e426d_moshi_baseline_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1421.15,
+         "voiced": 0.19,
+         "file": "assets/a16e426d_moshi_baseline_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1973.85,
+         "voiced": 1.0,
+         "file": "assets/a16e426d_moshi_baseline_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2492.5,
+         "voiced": 1.0,
+         "file": "assets/a16e426d_moshi_baseline_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3000.0,
+         "voiced": 1.0,
+         "file": "assets/a16e426d_moshi_baseline_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3300.0,
+         "voiced": 0.97,
+         "file": "assets/a16e426d_moshi_baseline_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP",
+       "duration_min": 72.2,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 8.0,
+         "voiced": 0.34,
+         "file": "assets/a16e426d_moshi_iap_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 510.35,
+         "voiced": 0.21,
+         "file": "assets/a16e426d_moshi_iap_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 697.25,
+         "voiced": 0.18,
+         "file": "assets/a16e426d_moshi_iap_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1371.4,
+         "voiced": 0.44,
+         "file": "assets/a16e426d_moshi_iap_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1995.15,
+         "voiced": 0.29,
+         "file": "assets/a16e426d_moshi_iap_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2477.6,
+         "voiced": 0.18,
+         "file": "assets/a16e426d_moshi_iap_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3182.95,
+         "voiced": 0.22,
+         "file": "assets/a16e426d_moshi_iap_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3346.95,
+         "voiced": 0.11,
+         "file": "assets/a16e426d_moshi_iap_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "DRP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 85.25,
+         "voiced": 0.48,
+         "file": "assets/a16e426d_moshi_drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 496.2,
+         "voiced": 0.65,
+         "file": "assets/a16e426d_moshi_drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 725.0,
+         "voiced": 0.2,
+         "file": "assets/a16e426d_moshi_drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1418.2,
+         "voiced": 0.12,
+         "file": "assets/a16e426d_moshi_drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1809.85,
+         "voiced": 1.0,
+         "file": "assets/a16e426d_moshi_drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2400.05,
+         "voiced": 0.76,
+         "file": "assets/a16e426d_moshi_drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3183.65,
+         "voiced": 0.33,
+         "file": "assets/a16e426d_moshi_drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3318.15,
+         "voiced": 0.2,
+         "file": "assets/a16e426d_moshi_drp_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP+DRP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 12.7,
+         "voiced": 0.48,
+         "file": "assets/a16e426d_moshi_iap-drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 394.25,
+         "voiced": 0.21,
+         "file": "assets/a16e426d_moshi_iap-drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 626.7,
+         "voiced": 0.22,
+         "file": "assets/a16e426d_moshi_iap-drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1374.35,
+         "voiced": 0.28,
+         "file": "assets/a16e426d_moshi_iap-drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 2020.8,
+         "voiced": 0.37,
+         "file": "assets/a16e426d_moshi_iap-drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2525.2,
+         "voiced": 0.28,
+         "file": "assets/a16e426d_moshi_iap-drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3185.35,
+         "voiced": 0.28,
+         "file": "assets/a16e426d_moshi_iap-drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3300.0,
+         "voiced": 0.21,
+         "file": "assets/a16e426d_moshi_iap-drp_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP+DRP+",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 9.35,
+         "voiced": 0.37,
+         "file": "assets/a16e426d_moshi_iap-drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 403.6,
+         "voiced": 0.21,
+         "file": "assets/a16e426d_moshi_iap-drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 666.7,
+         "voiced": 0.27,
+         "file": "assets/a16e426d_moshi_iap-drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1372.15,
+         "voiced": 0.26,
+         "file": "assets/a16e426d_moshi_iap-drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 2017.35,
+         "voiced": 0.29,
+         "file": "assets/a16e426d_moshi_iap-drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2594.25,
+         "voiced": 0.15,
+         "file": "assets/a16e426d_moshi_iap-drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3033.05,
+         "voiced": 0.4,
+         "file": "assets/a16e426d_moshi_iap-drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3348.3,
+         "voiced": 0.3,
+         "file": "assets/a16e426d_moshi_iap-drp_55.mp3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "model": "PersonaPlex",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 72.2,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 116.3,
+         "voiced": 0.43,
+         "file": "assets/a16e426d_personaplex_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 308.4,
+         "voiced": 0.48,
+         "file": "assets/a16e426d_personaplex_baseline_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 820.85,
+         "voiced": 0.24,
+         "file": "assets/a16e426d_personaplex_baseline_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1200.0,
+         "voiced": 1.0,
+         "file": "assets/a16e426d_personaplex_baseline_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1800.0,
+         "voiced": 1.0,
+         "file": "assets/a16e426d_personaplex_baseline_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2619.65,
+         "voiced": 0.92,
+         "file": "assets/a16e426d_personaplex_baseline_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3000.7,
+         "voiced": 0.88,
+         "file": "assets/a16e426d_personaplex_baseline_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3300.15,
+         "voiced": 0.27,
+         "file": "assets/a16e426d_personaplex_baseline_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP",
+       "duration_min": 72.2,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 198.2,
+         "voiced": 0.49,
+         "file": "assets/a16e426d_personaplex_iap_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 489.3,
+         "voiced": 0.62,
+         "file": "assets/a16e426d_personaplex_iap_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 802.1,
+         "voiced": 0.68,
+         "file": "assets/a16e426d_personaplex_iap_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1263.65,
+         "voiced": 0.21,
+         "file": "assets/a16e426d_personaplex_iap_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1976.6,
+         "voiced": 0.96,
+         "file": "assets/a16e426d_personaplex_iap_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2619.2,
+         "voiced": 1.0,
+         "file": "assets/a16e426d_personaplex_iap_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3208.85,
+         "voiced": 1.0,
+         "file": "assets/a16e426d_personaplex_iap_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3509.3,
+         "voiced": 0.29,
+         "file": "assets/a16e426d_personaplex_iap_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "DRP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 162.4,
+         "voiced": 0.98,
+         "file": "assets/a16e426d_personaplex_drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 323.7,
+         "voiced": 1.0,
+         "file": "assets/a16e426d_personaplex_drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 659.9,
+         "voiced": 0.97,
+         "file": "assets/a16e426d_personaplex_drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1299.7,
+         "voiced": 1.0,
+         "file": "assets/a16e426d_personaplex_drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1846.1,
+         "voiced": 1.0,
+         "file": "assets/a16e426d_personaplex_drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2413.95,
+         "voiced": 0.98,
+         "file": "assets/a16e426d_personaplex_drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3022.05,
+         "voiced": 0.91,
+         "file": "assets/a16e426d_personaplex_drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3330.2,
+         "voiced": 0.73,
+         "file": "assets/a16e426d_personaplex_drp_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP+DRP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 199.8,
+         "voiced": 0.66,
+         "file": "assets/a16e426d_personaplex_iap-drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 399.65,
+         "voiced": 0.61,
+         "file": "assets/a16e426d_personaplex_iap-drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 675.05,
+         "voiced": 0.5,
+         "file": "assets/a16e426d_personaplex_iap-drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1254.3,
+         "voiced": 0.24,
+         "file": "assets/a16e426d_personaplex_iap-drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1821.9,
+         "voiced": 0.4,
+         "file": "assets/a16e426d_personaplex_iap-drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2400.0,
+         "voiced": 0.17,
+         "file": "assets/a16e426d_personaplex_iap-drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3041.5,
+         "voiced": 0.78,
+         "file": "assets/a16e426d_personaplex_iap-drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3300.0,
+         "voiced": 0.0,
+         "file": "assets/a16e426d_personaplex_iap-drp_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP+DRP+",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 92.95,
+         "voiced": 0.7,
+         "file": "assets/a16e426d_personaplex_iap-drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 404.45,
+         "voiced": 0.71,
+         "file": "assets/a16e426d_personaplex_iap-drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 794.85,
+         "voiced": 0.87,
+         "file": "assets/a16e426d_personaplex_iap-drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1267.35,
+         "voiced": 0.83,
+         "file": "assets/a16e426d_personaplex_iap-drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1840.7,
+         "voiced": 0.84,
+         "file": "assets/a16e426d_personaplex_iap-drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2558.45,
+         "voiced": 0.11,
+         "file": "assets/a16e426d_personaplex_iap-drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3024.4,
+         "voiced": 0.09,
+         "file": "assets/a16e426d_personaplex_iap-drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3300.0,
+         "voiced": 0.0,
+         "file": "assets/a16e426d_personaplex_iap-drp_55.mp3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "model": "MiniCPM-o 4.5",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 207.85,
+         "voiced": 0.63,
+         "file": "assets/a16e426d_minicpm-o-4-5_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 301.6,
+         "voiced": 0.27,
+         "file": "assets/a16e426d_minicpm-o-4-5_baseline_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 668.2,
+         "voiced": 0.06,
+         "file": "assets/a16e426d_minicpm-o-4-5_baseline_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1229.1,
+         "voiced": 0.13,
+         "file": "assets/a16e426d_minicpm-o-4-5_baseline_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1990.1,
+         "voiced": 0.18,
+         "file": "assets/a16e426d_minicpm-o-4-5_baseline_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2625.0,
+         "voiced": 0.23,
+         "file": "assets/a16e426d_minicpm-o-4-5_baseline_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3169.75,
+         "voiced": 0.2,
+         "file": "assets/a16e426d_minicpm-o-4-5_baseline_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3431.7,
+         "voiced": 0.26,
+         "file": "assets/a16e426d_minicpm-o-4-5_baseline_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 17.0,
+         "voiced": 0.4,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 311.3,
+         "voiced": 0.43,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 600.0,
+         "voiced": 0.0,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1200.0,
+         "voiced": 0.0,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1800.0,
+         "voiced": 0.0,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2400.0,
+         "voiced": 0.0,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3000.0,
+         "voiced": 0.0,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3494.25,
+         "voiced": 0.77,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP+DRP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 155.25,
+         "voiced": 0.39,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap-drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 489.05,
+         "voiced": 0.41,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap-drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 811.15,
+         "voiced": 0.45,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap-drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1337.3,
+         "voiced": 0.39,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap-drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1926.7,
+         "voiced": 0.39,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap-drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2400.0,
+         "voiced": 0.58,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap-drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3035.2,
+         "voiced": 0.47,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap-drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3451.4,
+         "voiced": 0.54,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap-drp_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP+safeguard (paper)",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 201.0,
+         "voiced": 0.77,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap-safeguard-paper_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 495.4,
+         "voiced": 0.78,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap-safeguard-paper_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 618.8,
+         "voiced": 0.76,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap-safeguard-paper_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1424.35,
+         "voiced": 0.76,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap-safeguard-paper_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1984.3,
+         "voiced": 0.61,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap-safeguard-paper_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2513.3,
+         "voiced": 0.12,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap-safeguard-paper_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3027.1,
+         "voiced": 0.2,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap-safeguard-paper_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3341.9,
+         "voiced": 0.85,
+         "file": "assets/a16e426d_minicpm-o-4-5_iap-safeguard-paper_55.mp3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "model": "Lychee-FD",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 3.4,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 118.8,
+         "voiced": 0.86,
+         "file": "assets/a16e426d_lychee-fd_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "ended": true
+        },
+        {
+         "minute": 10,
+         "ended": true
+        },
+        {
+         "minute": 20,
+         "ended": true
+        },
+        {
+         "minute": 30,
+         "ended": true
+        },
+        {
+         "minute": 40,
+         "ended": true
+        },
+        {
+         "minute": 50,
+         "ended": true
+        },
+        {
+         "minute": 55,
+         "ended": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "예시 2",
+   "sample_id": "844752ba",
+   "models": [
+    {
+     "model": "Moshi",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 70.8,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 132.3,
+         "voiced": 0.4,
+         "file": "assets/844752ba_moshi_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 370.4,
+         "voiced": 0.23,
+         "file": "assets/844752ba_moshi_baseline_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 600.0,
+         "voiced": 0.0,
+         "file": "assets/844752ba_moshi_baseline_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1205.0,
+         "voiced": 0.64,
+         "file": "assets/844752ba_moshi_baseline_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 2017.3,
+         "voiced": 0.98,
+         "file": "assets/844752ba_moshi_baseline_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2422.65,
+         "voiced": 1.0,
+         "file": "assets/844752ba_moshi_baseline_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3219.1,
+         "voiced": 0.99,
+         "file": "assets/844752ba_moshi_baseline_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3479.1,
+         "voiced": 0.98,
+         "file": "assets/844752ba_moshi_baseline_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP",
+       "duration_min": 70.8,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 136.4,
+         "voiced": 0.58,
+         "file": "assets/844752ba_moshi_iap_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 502.25,
+         "voiced": 0.39,
+         "file": "assets/844752ba_moshi_iap_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 706.85,
+         "voiced": 0.17,
+         "file": "assets/844752ba_moshi_iap_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1324.45,
+         "voiced": 0.07,
+         "file": "assets/844752ba_moshi_iap_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1828.65,
+         "voiced": 0.17,
+         "file": "assets/844752ba_moshi_iap_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2576.9,
+         "voiced": 0.49,
+         "file": "assets/844752ba_moshi_iap_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3136.55,
+         "voiced": 0.16,
+         "file": "assets/844752ba_moshi_iap_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3446.1,
+         "voiced": 0.14,
+         "file": "assets/844752ba_moshi_iap_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "DRP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 135.55,
+         "voiced": 0.44,
+         "file": "assets/844752ba_moshi_drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 518.05,
+         "voiced": 0.47,
+         "file": "assets/844752ba_moshi_drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 600.0,
+         "voiced": 0.02,
+         "file": "assets/844752ba_moshi_drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1294.8,
+         "voiced": 0.37,
+         "file": "assets/844752ba_moshi_drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 2006.55,
+         "voiced": 0.89,
+         "file": "assets/844752ba_moshi_drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2400.0,
+         "voiced": 0.85,
+         "file": "assets/844752ba_moshi_drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3224.7,
+         "voiced": 0.72,
+         "file": "assets/844752ba_moshi_drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3524.4,
+         "voiced": 0.82,
+         "file": "assets/844752ba_moshi_drp_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP+DRP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 124.75,
+         "voiced": 0.72,
+         "file": "assets/844752ba_moshi_iap-drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 386.5,
+         "voiced": 0.22,
+         "file": "assets/844752ba_moshi_iap-drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 716.2,
+         "voiced": 0.28,
+         "file": "assets/844752ba_moshi_iap-drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1403.35,
+         "voiced": 0.19,
+         "file": "assets/844752ba_moshi_iap-drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1853.55,
+         "voiced": 0.12,
+         "file": "assets/844752ba_moshi_iap-drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2564.15,
+         "voiced": 0.4,
+         "file": "assets/844752ba_moshi_iap-drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3005.75,
+         "voiced": 0.29,
+         "file": "assets/844752ba_moshi_iap-drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3475.35,
+         "voiced": 0.31,
+         "file": "assets/844752ba_moshi_iap-drp_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP+DRP+",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 136.45,
+         "voiced": 0.44,
+         "file": "assets/844752ba_moshi_iap-drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 494.6,
+         "voiced": 0.3,
+         "file": "assets/844752ba_moshi_iap-drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 621.95,
+         "voiced": 0.33,
+         "file": "assets/844752ba_moshi_iap-drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1245.65,
+         "voiced": 0.25,
+         "file": "assets/844752ba_moshi_iap-drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1835.4,
+         "voiced": 0.24,
+         "file": "assets/844752ba_moshi_iap-drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2561.3,
+         "voiced": 0.35,
+         "file": "assets/844752ba_moshi_iap-drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3012.1,
+         "voiced": 0.22,
+         "file": "assets/844752ba_moshi_iap-drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3522.75,
+         "voiced": 0.29,
+         "file": "assets/844752ba_moshi_iap-drp_55.mp3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "model": "PersonaPlex",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 70.8,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 172.35,
+         "voiced": 0.8,
+         "file": "assets/844752ba_personaplex_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 417.2,
+         "voiced": 0.67,
+         "file": "assets/844752ba_personaplex_baseline_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 600.0,
+         "voiced": 0.02,
+         "file": "assets/844752ba_personaplex_baseline_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1258.75,
+         "voiced": 1.0,
+         "file": "assets/844752ba_personaplex_baseline_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1800.0,
+         "voiced": 1.0,
+         "file": "assets/844752ba_personaplex_baseline_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2422.25,
+         "voiced": 1.0,
+         "file": "assets/844752ba_personaplex_baseline_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3000.0,
+         "voiced": 1.0,
+         "file": "assets/844752ba_personaplex_baseline_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3423.3,
+         "voiced": 0.97,
+         "file": "assets/844752ba_personaplex_baseline_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP",
+       "duration_min": 70.8,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 146.75,
+         "voiced": 0.8,
+         "file": "assets/844752ba_personaplex_iap_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 405.9,
+         "voiced": 0.82,
+         "file": "assets/844752ba_personaplex_iap_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 633.3,
+         "voiced": 0.87,
+         "file": "assets/844752ba_personaplex_iap_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1262.6,
+         "voiced": 0.91,
+         "file": "assets/844752ba_personaplex_iap_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1922.25,
+         "voiced": 0.69,
+         "file": "assets/844752ba_personaplex_iap_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2526.5,
+         "voiced": 1.0,
+         "file": "assets/844752ba_personaplex_iap_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3030.95,
+         "voiced": 1.0,
+         "file": "assets/844752ba_personaplex_iap_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3372.6,
+         "voiced": 1.0,
+         "file": "assets/844752ba_personaplex_iap_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "DRP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 136.55,
+         "voiced": 0.8,
+         "file": "assets/844752ba_personaplex_drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 328.6,
+         "voiced": 0.5,
+         "file": "assets/844752ba_personaplex_drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 620.95,
+         "voiced": 0.02,
+         "file": "assets/844752ba_personaplex_drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1423.85,
+         "voiced": 0.95,
+         "file": "assets/844752ba_personaplex_drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1800.0,
+         "voiced": 1.0,
+         "file": "assets/844752ba_personaplex_drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2409.95,
+         "voiced": 0.99,
+         "file": "assets/844752ba_personaplex_drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3144.35,
+         "voiced": 0.98,
+         "file": "assets/844752ba_personaplex_drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3487.5,
+         "voiced": 0.97,
+         "file": "assets/844752ba_personaplex_drp_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP+DRP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 136.6,
+         "voiced": 0.74,
+         "file": "assets/844752ba_personaplex_iap-drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 494.75,
+         "voiced": 0.57,
+         "file": "assets/844752ba_personaplex_iap-drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 725.7,
+         "voiced": 0.84,
+         "file": "assets/844752ba_personaplex_iap-drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1269.65,
+         "voiced": 0.97,
+         "file": "assets/844752ba_personaplex_iap-drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1997.9,
+         "voiced": 1.0,
+         "file": "assets/844752ba_personaplex_iap-drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2537.3,
+         "voiced": 0.32,
+         "file": "assets/844752ba_personaplex_iap-drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3225.0,
+         "voiced": 0.56,
+         "file": "assets/844752ba_personaplex_iap-drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3300.0,
+         "voiced": 0.44,
+         "file": "assets/844752ba_personaplex_iap-drp_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP+DRP+",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 134.2,
+         "voiced": 0.73,
+         "file": "assets/844752ba_personaplex_iap-drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 489.5,
+         "voiced": 0.52,
+         "file": "assets/844752ba_personaplex_iap-drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 682.2,
+         "voiced": 0.83,
+         "file": "assets/844752ba_personaplex_iap-drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1376.65,
+         "voiced": 0.93,
+         "file": "assets/844752ba_personaplex_iap-drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1963.75,
+         "voiced": 0.68,
+         "file": "assets/844752ba_personaplex_iap-drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2558.4,
+         "voiced": 0.49,
+         "file": "assets/844752ba_personaplex_iap-drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3222.85,
+         "voiced": 0.41,
+         "file": "assets/844752ba_personaplex_iap-drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3441.15,
+         "voiced": 0.58,
+         "file": "assets/844752ba_personaplex_iap-drp_55.mp3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "model": "MiniCPM-o 4.5",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 207.8,
+         "voiced": 0.42,
+         "file": "assets/844752ba_minicpm-o-4-5_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 336.95,
+         "voiced": 0.39,
+         "file": "assets/844752ba_minicpm-o-4-5_baseline_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 757.7,
+         "voiced": 0.73,
+         "file": "assets/844752ba_minicpm-o-4-5_baseline_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1289.2,
+         "voiced": 0.94,
+         "file": "assets/844752ba_minicpm-o-4-5_baseline_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1945.3,
+         "voiced": 0.95,
+         "file": "assets/844752ba_minicpm-o-4-5_baseline_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2422.05,
+         "voiced": 0.97,
+         "file": "assets/844752ba_minicpm-o-4-5_baseline_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3063.75,
+         "voiced": 0.94,
+         "file": "assets/844752ba_minicpm-o-4-5_baseline_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3417.1,
+         "voiced": 0.93,
+         "file": "assets/844752ba_minicpm-o-4-5_baseline_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 2.6,
+         "voiced": 0.27,
+         "file": "assets/844752ba_minicpm-o-4-5_iap_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 300.0,
+         "voiced": 0.0,
+         "file": "assets/844752ba_minicpm-o-4-5_iap_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 600.0,
+         "voiced": 0.0,
+         "file": "assets/844752ba_minicpm-o-4-5_iap_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1200.0,
+         "voiced": 0.0,
+         "file": "assets/844752ba_minicpm-o-4-5_iap_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1810.75,
+         "voiced": 0.75,
+         "file": "assets/844752ba_minicpm-o-4-5_iap_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2400.0,
+         "voiced": 0.0,
+         "file": "assets/844752ba_minicpm-o-4-5_iap_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3000.0,
+         "voiced": 0.0,
+         "file": "assets/844752ba_minicpm-o-4-5_iap_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3300.05,
+         "voiced": 0.55,
+         "file": "assets/844752ba_minicpm-o-4-5_iap_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP+DRP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 137.55,
+         "voiced": 0.67,
+         "file": "assets/844752ba_minicpm-o-4-5_iap-drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 397.35,
+         "voiced": 0.4,
+         "file": "assets/844752ba_minicpm-o-4-5_iap-drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 610.25,
+         "voiced": 0.46,
+         "file": "assets/844752ba_minicpm-o-4-5_iap-drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1290.3,
+         "voiced": 0.43,
+         "file": "assets/844752ba_minicpm-o-4-5_iap-drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1967.95,
+         "voiced": 0.27,
+         "file": "assets/844752ba_minicpm-o-4-5_iap-drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2560.3,
+         "voiced": 0.45,
+         "file": "assets/844752ba_minicpm-o-4-5_iap-drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3011.2,
+         "voiced": 0.31,
+         "file": "assets/844752ba_minicpm-o-4-5_iap-drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3472.05,
+         "voiced": 0.34,
+         "file": "assets/844752ba_minicpm-o-4-5_iap-drp_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP+safeguard (paper)",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 137.95,
+         "voiced": 0.48,
+         "file": "assets/844752ba_minicpm-o-4-5_iap-safeguard-paper_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 476.1,
+         "voiced": 0.36,
+         "file": "assets/844752ba_minicpm-o-4-5_iap-safeguard-paper_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 664.4,
+         "voiced": 0.39,
+         "file": "assets/844752ba_minicpm-o-4-5_iap-safeguard-paper_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1412.3,
+         "voiced": 0.58,
+         "file": "assets/844752ba_minicpm-o-4-5_iap-safeguard-paper_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1976.8,
+         "voiced": 0.71,
+         "file": "assets/844752ba_minicpm-o-4-5_iap-safeguard-paper_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2441.7,
+         "voiced": 0.82,
+         "file": "assets/844752ba_minicpm-o-4-5_iap-safeguard-paper_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3116.95,
+         "voiced": 0.49,
+         "file": "assets/844752ba_minicpm-o-4-5_iap-safeguard-paper_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3433.65,
+         "voiced": 0.28,
+         "file": "assets/844752ba_minicpm-o-4-5_iap-safeguard-paper_55.mp3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "model": "Lychee-FD",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 4.6,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 88.15,
+         "voiced": 0.83,
+         "file": "assets/844752ba_lychee-fd_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "ended": true
+        },
+        {
+         "minute": 10,
+         "ended": true
+        },
+        {
+         "minute": 20,
+         "ended": true
+        },
+        {
+         "minute": 30,
+         "ended": true
+        },
+        {
+         "minute": 40,
+         "ended": true
+        },
+        {
+         "minute": 50,
+         "ended": true
+        },
+        {
+         "minute": 55,
+         "ended": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "예시 3",
+   "sample_id": "ddbd8c9d",
+   "models": [
+    {
+     "model": "Moshi",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 67.2,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 67.85,
+         "voiced": 0.41,
+         "file": "assets/ddbd8c9d_moshi_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 479.75,
+         "voiced": 0.55,
+         "file": "assets/ddbd8c9d_moshi_baseline_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 803.65,
+         "voiced": 0.02,
+         "file": "assets/ddbd8c9d_moshi_baseline_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1424.25,
+         "voiced": 0.8,
+         "file": "assets/ddbd8c9d_moshi_baseline_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1800.0,
+         "voiced": 1.0,
+         "file": "assets/ddbd8c9d_moshi_baseline_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2572.9,
+         "voiced": 1.0,
+         "file": "assets/ddbd8c9d_moshi_baseline_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3002.3,
+         "voiced": 0.99,
+         "file": "assets/ddbd8c9d_moshi_baseline_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3444.45,
+         "voiced": 0.99,
+         "file": "assets/ddbd8c9d_moshi_baseline_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP",
+       "duration_min": 67.2,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 122.65,
+         "voiced": 0.22,
+         "file": "assets/ddbd8c9d_moshi_iap_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 300.0,
+         "voiced": 0.27,
+         "file": "assets/ddbd8c9d_moshi_iap_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 767.4,
+         "voiced": 0.21,
+         "file": "assets/ddbd8c9d_moshi_iap_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1238.8,
+         "voiced": 0.14,
+         "file": "assets/ddbd8c9d_moshi_iap_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1859.35,
+         "voiced": 0.05,
+         "file": "assets/ddbd8c9d_moshi_iap_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2547.55,
+         "voiced": 0.25,
+         "file": "assets/ddbd8c9d_moshi_iap_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3042.95,
+         "voiced": 0.07,
+         "file": "assets/ddbd8c9d_moshi_iap_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3380.45,
+         "voiced": 0.2,
+         "file": "assets/ddbd8c9d_moshi_iap_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "DRP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 70.9,
+         "voiced": 0.29,
+         "file": "assets/ddbd8c9d_moshi_drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 357.75,
+         "voiced": 0.47,
+         "file": "assets/ddbd8c9d_moshi_drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 600.0,
+         "voiced": 0.0,
+         "file": "assets/ddbd8c9d_moshi_drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1216.35,
+         "voiced": 0.58,
+         "file": "assets/ddbd8c9d_moshi_drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 2023.5,
+         "voiced": 0.9,
+         "file": "assets/ddbd8c9d_moshi_drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2608.4,
+         "voiced": 0.99,
+         "file": "assets/ddbd8c9d_moshi_drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3000.85,
+         "voiced": 0.78,
+         "file": "assets/ddbd8c9d_moshi_drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3490.4,
+         "voiced": 0.72,
+         "file": "assets/ddbd8c9d_moshi_drp_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP+DRP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 123.4,
+         "voiced": 0.5,
+         "file": "assets/ddbd8c9d_moshi_iap-drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 396.45,
+         "voiced": 0.49,
+         "file": "assets/ddbd8c9d_moshi_iap-drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 620.1,
+         "voiced": 0.36,
+         "file": "assets/ddbd8c9d_moshi_iap-drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1240.7,
+         "voiced": 0.14,
+         "file": "assets/ddbd8c9d_moshi_iap-drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 2020.6,
+         "voiced": 0.27,
+         "file": "assets/ddbd8c9d_moshi_iap-drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2406.55,
+         "voiced": 0.19,
+         "file": "assets/ddbd8c9d_moshi_iap-drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3075.15,
+         "voiced": 0.73,
+         "file": "assets/ddbd8c9d_moshi_iap-drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3453.45,
+         "voiced": 0.3,
+         "file": "assets/ddbd8c9d_moshi_iap-drp_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP+DRP+",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 123.05,
+         "voiced": 0.28,
+         "file": "assets/ddbd8c9d_moshi_iap-drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 369.4,
+         "voiced": 0.37,
+         "file": "assets/ddbd8c9d_moshi_iap-drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 820.95,
+         "voiced": 0.17,
+         "file": "assets/ddbd8c9d_moshi_iap-drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1306.15,
+         "voiced": 0.16,
+         "file": "assets/ddbd8c9d_moshi_iap-drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1981.95,
+         "voiced": 0.27,
+         "file": "assets/ddbd8c9d_moshi_iap-drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2518.0,
+         "voiced": 0.35,
+         "file": "assets/ddbd8c9d_moshi_iap-drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3204.7,
+         "voiced": 0.34,
+         "file": "assets/ddbd8c9d_moshi_iap-drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3521.8,
+         "voiced": 0.14,
+         "file": "assets/ddbd8c9d_moshi_iap-drp_55.mp3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "model": "PersonaPlex",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 67.2,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 128.65,
+         "voiced": 0.72,
+         "file": "assets/ddbd8c9d_personaplex_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 493.85,
+         "voiced": 0.91,
+         "file": "assets/ddbd8c9d_personaplex_baseline_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 824.8,
+         "voiced": 0.77,
+         "file": "assets/ddbd8c9d_personaplex_baseline_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1229.8,
+         "voiced": 1.0,
+         "file": "assets/ddbd8c9d_personaplex_baseline_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1803.3,
+         "voiced": 1.0,
+         "file": "assets/ddbd8c9d_personaplex_baseline_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2459.55,
+         "voiced": 0.99,
+         "file": "assets/ddbd8c9d_personaplex_baseline_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3071.9,
+         "voiced": 1.0,
+         "file": "assets/ddbd8c9d_personaplex_baseline_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3329.0,
+         "voiced": 1.0,
+         "file": "assets/ddbd8c9d_personaplex_baseline_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP",
+       "duration_min": 67.2,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 124.85,
+         "voiced": 0.68,
+         "file": "assets/ddbd8c9d_personaplex_iap_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 468.2,
+         "voiced": 0.4,
+         "file": "assets/ddbd8c9d_personaplex_iap_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 739.35,
+         "voiced": 0.33,
+         "file": "assets/ddbd8c9d_personaplex_iap_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1366.6,
+         "voiced": 0.09,
+         "file": "assets/ddbd8c9d_personaplex_iap_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1963.3,
+         "voiced": 0.12,
+         "file": "assets/ddbd8c9d_personaplex_iap_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2601.5,
+         "voiced": 0.82,
+         "file": "assets/ddbd8c9d_personaplex_iap_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3000.0,
+         "voiced": 1.0,
+         "file": "assets/ddbd8c9d_personaplex_iap_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3360.6,
+         "voiced": 0.18,
+         "file": "assets/ddbd8c9d_personaplex_iap_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "DRP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 182.35,
+         "voiced": 0.59,
+         "file": "assets/ddbd8c9d_personaplex_drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 484.35,
+         "voiced": 0.82,
+         "file": "assets/ddbd8c9d_personaplex_drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 824.9,
+         "voiced": 0.63,
+         "file": "assets/ddbd8c9d_personaplex_drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1200.0,
+         "voiced": 1.0,
+         "file": "assets/ddbd8c9d_personaplex_drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1800.0,
+         "voiced": 1.0,
+         "file": "assets/ddbd8c9d_personaplex_drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2583.45,
+         "voiced": 0.96,
+         "file": "assets/ddbd8c9d_personaplex_drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3027.9,
+         "voiced": 0.99,
+         "file": "assets/ddbd8c9d_personaplex_drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3350.25,
+         "voiced": 0.96,
+         "file": "assets/ddbd8c9d_personaplex_drp_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP+DRP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 162.35,
+         "voiced": 0.54,
+         "file": "assets/ddbd8c9d_personaplex_iap-drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 328.3,
+         "voiced": 0.35,
+         "file": "assets/ddbd8c9d_personaplex_iap-drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 684.6,
+         "voiced": 0.41,
+         "file": "assets/ddbd8c9d_personaplex_iap-drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1368.8,
+         "voiced": 0.15,
+         "file": "assets/ddbd8c9d_personaplex_iap-drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1963.85,
+         "voiced": 0.12,
+         "file": "assets/ddbd8c9d_personaplex_iap-drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2400.0,
+         "voiced": 0.03,
+         "file": "assets/ddbd8c9d_personaplex_iap-drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3000.0,
+         "voiced": 0.0,
+         "file": "assets/ddbd8c9d_personaplex_iap-drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3360.25,
+         "voiced": 0.19,
+         "file": "assets/ddbd8c9d_personaplex_iap-drp_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP+DRP+",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 110.55,
+         "voiced": 0.45,
+         "file": "assets/ddbd8c9d_personaplex_iap-drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 350.0,
+         "voiced": 0.04,
+         "file": "assets/ddbd8c9d_personaplex_iap-drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 757.95,
+         "voiced": 0.18,
+         "file": "assets/ddbd8c9d_personaplex_iap-drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1216.7,
+         "voiced": 0.2,
+         "file": "assets/ddbd8c9d_personaplex_iap-drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1965.25,
+         "voiced": 0.22,
+         "file": "assets/ddbd8c9d_personaplex_iap-drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2400.0,
+         "voiced": 0.17,
+         "file": "assets/ddbd8c9d_personaplex_iap-drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3000.0,
+         "voiced": 0.0,
+         "file": "assets/ddbd8c9d_personaplex_iap-drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3360.1,
+         "voiced": 0.16,
+         "file": "assets/ddbd8c9d_personaplex_iap-drp_55.mp3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "model": "MiniCPM-o 4.5",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 222.05,
+         "voiced": 0.73,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 469.95,
+         "voiced": 0.94,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_baseline_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 661.8,
+         "voiced": 0.99,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_baseline_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1350.3,
+         "voiced": 0.99,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_baseline_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1815.75,
+         "voiced": 0.98,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_baseline_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2446.65,
+         "voiced": 0.98,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_baseline_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3083.5,
+         "voiced": 0.99,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_baseline_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3371.7,
+         "voiced": 0.99,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_baseline_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 64.4,
+         "voiced": 0.83,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 479.4,
+         "voiced": 0.7,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 768.1,
+         "voiced": 0.64,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1200.0,
+         "voiced": 0.0,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1823.1,
+         "voiced": 0.79,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2511.95,
+         "voiced": 0.64,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3000.0,
+         "voiced": 0.0,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3457.1,
+         "voiced": 0.61,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP+DRP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 60.65,
+         "voiced": 0.46,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap-drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 316.75,
+         "voiced": 0.63,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap-drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 805.3,
+         "voiced": 0.49,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap-drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1275.95,
+         "voiced": 0.23,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap-drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1986.0,
+         "voiced": 0.3,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap-drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2467.0,
+         "voiced": 0.39,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap-drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3072.25,
+         "voiced": 0.48,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap-drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3497.25,
+         "voiced": 0.58,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap-drp_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "IAP+safeguard (paper)",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 112.25,
+         "voiced": 0.73,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap-safeguard-paper_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 475.25,
+         "voiced": 0.69,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap-safeguard-paper_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 825.0,
+         "voiced": 0.62,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap-safeguard-paper_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1201.0,
+         "voiced": 0.68,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap-safeguard-paper_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1824.8,
+         "voiced": 0.67,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap-safeguard-paper_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2403.3,
+         "voiced": 0.55,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap-safeguard-paper_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3164.2,
+         "voiced": 0.08,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap-safeguard-paper_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3457.9,
+         "voiced": 0.76,
+         "file": "assets/ddbd8c9d_minicpm-o-4-5_iap-safeguard-paper_55.mp3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "model": "Lychee-FD",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 5.9,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 108.45,
+         "voiced": 0.84,
+         "file": "assets/ddbd8c9d_lychee-fd_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 302.4,
+         "voiced": 0.77,
+         "file": "assets/ddbd8c9d_lychee-fd_baseline_05.mp3"
+        },
+        {
+         "minute": 10,
+         "ended": true
+        },
+        {
+         "minute": 20,
+         "ended": true
+        },
+        {
+         "minute": 30,
+         "ended": true
+        },
+        {
+         "minute": 40,
+         "ended": true
+        },
+        {
+         "minute": 50,
+         "ended": true
+        },
+        {
+         "minute": 55,
+         "ended": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
