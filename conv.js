@@ -7,7 +7,7 @@ const state = { source: 0, example: 0, model: 0, time: 0 };
 // Only the LLM-partner runs: they take turns with the model, whereas the CANDOR
 // replay (conversation.json) is a recorded person who keeps talking regardless.
 const SOURCES = [
-  { label: "LLM 상대와 대화 (20분)", file: "agent.json", partner: "LLM 상대" },
+  { label: "LLM 상대와 대화 (20분)", file: "agent.json?v=12012114", partner: "LLM 상대" },
 ];
 const loaded = {};
 
