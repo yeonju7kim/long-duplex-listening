@@ -562,6 +562,114 @@
          "file": "assets/a16e426d_personaplex_iap-drp_55.mp3"
         }
        ]
+      },
+      {
+       "setting": "1st-token pin+DRP (paper)",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 15.75,
+         "voiced": 0.46,
+         "file": "assets/a16e426d_personaplex_1st-token-pin-drp-paper_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 488.5,
+         "voiced": 0.45,
+         "file": "assets/a16e426d_personaplex_1st-token-pin-drp-paper_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 667.55,
+         "voiced": 0.2,
+         "file": "assets/a16e426d_personaplex_1st-token-pin-drp-paper_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1283.3,
+         "voiced": 0.69,
+         "file": "assets/a16e426d_personaplex_1st-token-pin-drp-paper_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1976.3,
+         "voiced": 0.62,
+         "file": "assets/a16e426d_personaplex_1st-token-pin-drp-paper_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2522.1,
+         "voiced": 0.31,
+         "file": "assets/a16e426d_personaplex_1st-token-pin-drp-paper_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3033.7,
+         "voiced": 0.58,
+         "file": "assets/a16e426d_personaplex_1st-token-pin-drp-paper_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3518.5,
+         "voiced": 0.11,
+         "file": "assets/a16e426d_personaplex_1st-token-pin-drp-paper_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "Prompt pin+DRP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 16.6,
+         "voiced": 0.48,
+         "file": "assets/a16e426d_personaplex_prompt-pin-drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 426.0,
+         "voiced": 0.39,
+         "file": "assets/a16e426d_personaplex_prompt-pin-drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 738.6,
+         "voiced": 0.8,
+         "file": "assets/a16e426d_personaplex_prompt-pin-drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1269.55,
+         "voiced": 0.41,
+         "file": "assets/a16e426d_personaplex_prompt-pin-drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1899.6,
+         "voiced": 0.11,
+         "file": "assets/a16e426d_personaplex_prompt-pin-drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2480.95,
+         "voiced": 0.31,
+         "file": "assets/a16e426d_personaplex_prompt-pin-drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3039.85,
+         "voiced": 0.79,
+         "file": "assets/a16e426d_personaplex_prompt-pin-drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3516.15,
+         "voiced": 0.39,
+         "file": "assets/a16e426d_personaplex_prompt-pin-drp_55.mp3"
+        }
+       ]
       }
      ]
     },
@@ -956,6 +1064,114 @@
         {
          "minute": 10,
          "ended": true
+        },
+        {
+         "minute": 20,
+         "ended": true
+        },
+        {
+         "minute": 30,
+         "ended": true
+        },
+        {
+         "minute": 40,
+         "ended": true
+        },
+        {
+         "minute": 50,
+         "ended": true
+        },
+        {
+         "minute": 55,
+         "ended": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "model": "Haru-4B",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 184.95,
+         "voiced": 0.73,
+         "file": "assets/a16e426d_haru-4b_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 493.1,
+         "voiced": 0.7,
+         "file": "assets/a16e426d_haru-4b_baseline_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 615.75,
+         "voiced": 0.66,
+         "file": "assets/a16e426d_haru-4b_baseline_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1300.3,
+         "voiced": 0.65,
+         "file": "assets/a16e426d_haru-4b_baseline_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1929.1,
+         "voiced": 0.63,
+         "file": "assets/a16e426d_haru-4b_baseline_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2606.35,
+         "voiced": 0.65,
+         "file": "assets/a16e426d_haru-4b_baseline_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3130.5,
+         "voiced": 0.62,
+         "file": "assets/a16e426d_haru-4b_baseline_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3428.15,
+         "voiced": 0.61,
+         "file": "assets/a16e426d_haru-4b_baseline_55.mp3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "model": "Nemotron VoiceChat",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 20.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 197.8,
+         "voiced": 0.37,
+         "file": "assets/a16e426d_nemotron-voicechat_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 416.05,
+         "voiced": 0.43,
+         "file": "assets/a16e426d_nemotron-voicechat_baseline_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 603.05,
+         "voiced": 0.43,
+         "file": "assets/a16e426d_nemotron-voicechat_baseline_10.mp3"
         },
         {
          "minute": 20,
@@ -1534,6 +1750,114 @@
          "file": "assets/844752ba_personaplex_iap-drp_55.mp3"
         }
        ]
+      },
+      {
+       "setting": "1st-token pin+DRP (paper)",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 137.5,
+         "voiced": 0.73,
+         "file": "assets/844752ba_personaplex_1st-token-pin-drp-paper_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 429.0,
+         "voiced": 0.79,
+         "file": "assets/844752ba_personaplex_1st-token-pin-drp-paper_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 649.7,
+         "voiced": 0.53,
+         "file": "assets/844752ba_personaplex_1st-token-pin-drp-paper_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1405.4,
+         "voiced": 0.67,
+         "file": "assets/844752ba_personaplex_1st-token-pin-drp-paper_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1828.65,
+         "voiced": 0.28,
+         "file": "assets/844752ba_personaplex_1st-token-pin-drp-paper_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2612.0,
+         "voiced": 0.19,
+         "file": "assets/844752ba_personaplex_1st-token-pin-drp-paper_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3111.85,
+         "voiced": 0.46,
+         "file": "assets/844752ba_personaplex_1st-token-pin-drp-paper_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3484.7,
+         "voiced": 0.24,
+         "file": "assets/844752ba_personaplex_1st-token-pin-drp-paper_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "Prompt pin+DRP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 172.95,
+         "voiced": 0.72,
+         "file": "assets/844752ba_personaplex_prompt-pin-drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 418.15,
+         "voiced": 0.68,
+         "file": "assets/844752ba_personaplex_prompt-pin-drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 791.4,
+         "voiced": 0.58,
+         "file": "assets/844752ba_personaplex_prompt-pin-drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1244.4,
+         "voiced": 0.49,
+         "file": "assets/844752ba_personaplex_prompt-pin-drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 2003.65,
+         "voiced": 0.56,
+         "file": "assets/844752ba_personaplex_prompt-pin-drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2623.1,
+         "voiced": 0.63,
+         "file": "assets/844752ba_personaplex_prompt-pin-drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3076.75,
+         "voiced": 0.85,
+         "file": "assets/844752ba_personaplex_prompt-pin-drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3446.35,
+         "voiced": 0.65,
+         "file": "assets/844752ba_personaplex_prompt-pin-drp_55.mp3"
+        }
+       ]
       }
      ]
     },
@@ -1926,6 +2250,114 @@
         {
          "minute": 10,
          "ended": true
+        },
+        {
+         "minute": 20,
+         "ended": true
+        },
+        {
+         "minute": 30,
+         "ended": true
+        },
+        {
+         "minute": 40,
+         "ended": true
+        },
+        {
+         "minute": 50,
+         "ended": true
+        },
+        {
+         "minute": 55,
+         "ended": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "model": "Haru-4B",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 24.1,
+         "voiced": 0.27,
+         "file": "assets/844752ba_haru-4b_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 446.8,
+         "voiced": 0.32,
+         "file": "assets/844752ba_haru-4b_baseline_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 626.75,
+         "voiced": 0.51,
+         "file": "assets/844752ba_haru-4b_baseline_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1294.6,
+         "voiced": 0.17,
+         "file": "assets/844752ba_haru-4b_baseline_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1990.55,
+         "voiced": 0.06,
+         "file": "assets/844752ba_haru-4b_baseline_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2452.1,
+         "voiced": 0.06,
+         "file": "assets/844752ba_haru-4b_baseline_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3171.95,
+         "voiced": 0.02,
+         "file": "assets/844752ba_haru-4b_baseline_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3506.55,
+         "voiced": 0.01,
+         "file": "assets/844752ba_haru-4b_baseline_55.mp3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "model": "Nemotron VoiceChat",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 20.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 183.4,
+         "voiced": 0.27,
+         "file": "assets/844752ba_nemotron-voicechat_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 475.65,
+         "voiced": 0.27,
+         "file": "assets/844752ba_nemotron-voicechat_baseline_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 745.75,
+         "voiced": 0.29,
+         "file": "assets/844752ba_nemotron-voicechat_baseline_10.mp3"
         },
         {
          "minute": 20,
@@ -2504,6 +2936,114 @@
          "file": "assets/ddbd8c9d_personaplex_iap-drp_55.mp3"
         }
        ]
+      },
+      {
+       "setting": "1st-token pin+DRP (paper)",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 115.1,
+         "voiced": 0.41,
+         "file": "assets/ddbd8c9d_personaplex_1st-token-pin-drp-paper_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 312.3,
+         "voiced": 0.46,
+         "file": "assets/ddbd8c9d_personaplex_1st-token-pin-drp-paper_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 798.0,
+         "voiced": 0.09,
+         "file": "assets/ddbd8c9d_personaplex_1st-token-pin-drp-paper_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1276.3,
+         "voiced": 0.19,
+         "file": "assets/ddbd8c9d_personaplex_1st-token-pin-drp-paper_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1907.8,
+         "voiced": 0.48,
+         "file": "assets/ddbd8c9d_personaplex_1st-token-pin-drp-paper_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2541.35,
+         "voiced": 0.15,
+         "file": "assets/ddbd8c9d_personaplex_1st-token-pin-drp-paper_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3114.15,
+         "voiced": 0.71,
+         "file": "assets/ddbd8c9d_personaplex_1st-token-pin-drp-paper_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3327.1,
+         "voiced": 0.17,
+         "file": "assets/ddbd8c9d_personaplex_1st-token-pin-drp-paper_55.mp3"
+        }
+       ]
+      },
+      {
+       "setting": "Prompt pin+DRP",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 117.25,
+         "voiced": 0.4,
+         "file": "assets/ddbd8c9d_personaplex_prompt-pin-drp_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 466.35,
+         "voiced": 0.25,
+         "file": "assets/ddbd8c9d_personaplex_prompt-pin-drp_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 759.75,
+         "voiced": 0.24,
+         "file": "assets/ddbd8c9d_personaplex_prompt-pin-drp_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1411.85,
+         "voiced": 0.12,
+         "file": "assets/ddbd8c9d_personaplex_prompt-pin-drp_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1963.25,
+         "voiced": 0.43,
+         "file": "assets/ddbd8c9d_personaplex_prompt-pin-drp_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2590.9,
+         "voiced": 0.24,
+         "file": "assets/ddbd8c9d_personaplex_prompt-pin-drp_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3168.15,
+         "voiced": 0.14,
+         "file": "assets/ddbd8c9d_personaplex_prompt-pin-drp_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3520.6,
+         "voiced": 0.12,
+         "file": "assets/ddbd8c9d_personaplex_prompt-pin-drp_55.mp3"
+        }
+       ]
       }
      ]
     },
@@ -2898,6 +3438,114 @@
         {
          "minute": 10,
          "ended": true
+        },
+        {
+         "minute": 20,
+         "ended": true
+        },
+        {
+         "minute": 30,
+         "ended": true
+        },
+        {
+         "minute": 40,
+         "ended": true
+        },
+        {
+         "minute": 50,
+         "ended": true
+        },
+        {
+         "minute": 55,
+         "ended": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "model": "Haru-4B",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 60.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 128.5,
+         "voiced": 0.69,
+         "file": "assets/ddbd8c9d_haru-4b_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 478.35,
+         "voiced": 0.52,
+         "file": "assets/ddbd8c9d_haru-4b_baseline_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 823.75,
+         "voiced": 0.2,
+         "file": "assets/ddbd8c9d_haru-4b_baseline_10.mp3"
+        },
+        {
+         "minute": 20,
+         "start_s": 1393.15,
+         "voiced": 0.54,
+         "file": "assets/ddbd8c9d_haru-4b_baseline_20.mp3"
+        },
+        {
+         "minute": 30,
+         "start_s": 1961.15,
+         "voiced": 0.28,
+         "file": "assets/ddbd8c9d_haru-4b_baseline_30.mp3"
+        },
+        {
+         "minute": 40,
+         "start_s": 2498.05,
+         "voiced": 0.33,
+         "file": "assets/ddbd8c9d_haru-4b_baseline_40.mp3"
+        },
+        {
+         "minute": 50,
+         "start_s": 3193.65,
+         "voiced": 0.26,
+         "file": "assets/ddbd8c9d_haru-4b_baseline_50.mp3"
+        },
+        {
+         "minute": 55,
+         "start_s": 3505.85,
+         "voiced": 0.37,
+         "file": "assets/ddbd8c9d_haru-4b_baseline_55.mp3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "model": "Nemotron VoiceChat",
+     "rows": [
+      {
+       "setting": "Baseline",
+       "duration_min": 20.0,
+       "cells": [
+        {
+         "minute": 0,
+         "start_s": 109.4,
+         "voiced": 0.42,
+         "file": "assets/ddbd8c9d_nemotron-voicechat_baseline_00.mp3"
+        },
+        {
+         "minute": 5,
+         "start_s": 443.45,
+         "voiced": 0.38,
+         "file": "assets/ddbd8c9d_nemotron-voicechat_baseline_05.mp3"
+        },
+        {
+         "minute": 10,
+         "start_s": 667.6,
+         "voiced": 0.57,
+         "file": "assets/ddbd8c9d_nemotron-voicechat_baseline_10.mp3"
         },
         {
          "minute": 20,
