@@ -138,4 +138,4 @@ function render() {
 }
 
 muteButtons();
-fetch("full.json?v=12021400").then(r => r.json()).then(d => { data = d; render(); });
+fetch("full.json?v=12021500").then(r => r.json()).then(d => { data = d; render(); });
