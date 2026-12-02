@@ -140,3 +140,21 @@ nav.sub button { padding: 5px 11px; font-size: 0.9rem; }
 .now-label { font-weight: 600; flex: 1; min-width: 0; }
 .clock { font-variant-numeric: tabular-nums; color: var(--muted); }
 #seek { width: 100%; margin: 8px 0 0; accent-color: var(--accent); }
+.layout {
+  max-width: 1240px; margin: 0 auto; padding: 0 16px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; align-items: start;
+}
+.layout main { padding: 0; max-width: none; margin: 0; }
+.transcript {
+  position: sticky; top: 12px; margin-top: 16px; max-height: calc(100vh - 190px);
+  display: flex; flex-direction: column;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+}
+.transcript[hidden] { display: none; }
+.transcript-head { border-bottom: 1px solid var(--line); }
+.transcript-head nav { padding: 10px 12px; max-width: none; }
+.transcript .messages { max-height: none; flex: 1; position: relative; }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .transcript { order: -1; position: static; max-height: 60vh; }
+}

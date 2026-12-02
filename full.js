@@ -1,9 +1,9 @@
-// One player for all runs. Every run starts at minute 0 of the same recording,
-// so switching runs keeps the position and compares settings at the same moment.
+// One player for all runs; switching runs keeps the position. The transcript
+// beside it follows playback, and clicking a line seeks there.
 const audio = new Audio();
 const mute = { user: false, model: false };
-let graph = null, data = null, current = null;
-const state = { example: 0 };
+let graph = null, data = null, current = null, lines = [];
+const state = { example: 0, text: "asr" };
 const $ = id => document.getElementById(id);
 
 function mmss(seconds) {
@@ -48,6 +48,55 @@ function start(example, model, row) {
   $("now").textContent = `${example.label} · ${model} · ${row.setting}`;
   jumps();
   mark();
+  transcript();
+}
+
+// Whisper hears the actual audio; the run's own log is what each side meant to say.
+function transcript() {
+  const { model, row } = current;
+  const texts = {
+    asr: row.asr && { user: row.asr.user, model: row.asr.model },
+    log: { user: row.user, model: row.utterances },
+  };
+  if (!texts[state.text]) state.text = "log";
+  const pick = $("tsource");
+  pick.innerHTML = "";
+  for (const [key, label] of [["asr", "Whisper로 받아 적은 글"], ["log", "대화 기록"]]) {
+    const b = el("button", "", label);
+    b.setAttribute("aria-selected", key === state.text);
+    b.disabled = !texts[key];
+    if (!texts[key]) b.title = "아직 받아 적는 중";
+    b.addEventListener("click", () => { state.text = key; transcript(); });
+    pick.append(b);
+  }
+  const box = $("tlines");
+  box.innerHTML = "";
+  const chosen = texts[state.text];
+  lines = [...chosen.user.map(([t, text]) => ({ t, text, who: "user" })),
+           ...chosen.model.map(([t, text]) => ({ t, text, who: "model" }))].sort((a, b) => a.t - b.t);
+  for (const line of lines) {
+    line.node = el("div", "bubble seek " + line.who);
+    line.node.append(el("span", "who", `${line.who === "user" ? "LLM 상대" : model} · ${mmss(line.t)}`));
+    line.node.append(el("p", "", line.text));
+    line.node.addEventListener("click", () => { audio.currentTime = Math.max(0, line.t - 0.3); audio.play(); });
+    box.append(line.node);
+  }
+  $("transcript").hidden = false;
+  follow(true);
+}
+
+// Scroll only when the current line changes, so reading ahead is not undone.
+let shown = null;
+function follow(jump) {
+  const now = audio.currentTime;
+  let last = null;
+  for (const line of lines) if (line.t <= now) last = line;
+  for (const line of lines) line.node.classList.toggle("now", line === last);
+  if (last && (jump || last !== shown)) {
+    const box = $("tlines");  // positioned, so offsetTop is relative to it
+    box.scrollTop = last.node.offsetTop - box.clientHeight / 3;
+  }
+  shown = last;
 }
 
 function mark() {
@@ -89,7 +138,9 @@ audio.addEventListener("timeupdate", () => {
   if (!current) return;
   $("clock").textContent = `${mmss(audio.currentTime)} / ${mmss(current.row.end_s)}`;
   if (!$("seek").matches(":active")) $("seek").value = audio.currentTime;
+  follow(false);
 });
+audio.addEventListener("seeked", () => follow(true));
 audio.addEventListener("play", mark);
 audio.addEventListener("pause", mark);
 $("seek").addEventListener("input", e => { audio.currentTime = +e.target.value; });
@@ -138,4 +189,4 @@ function render() {
 }
 
 muteButtons();
-fetch("full.json?v=12021500").then(r => r.json()).then(d => { data = d; render(); });
+fetch("full.json?v=12021600").then(r => r.json()).then(d => { data = d; render(); });
