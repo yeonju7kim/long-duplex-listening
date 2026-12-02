@@ -4,9 +4,9 @@ const user = new Audio(), model = new Audio();
 const mute = { user: false, model: false };
 let graph = null, conv = null, playing = null;
 const state = { source: 0, example: 0, model: 0, time: 0 };
-// The 20-min package replays (long_duplex_20min_n3): a recorded CANDOR partner.
+// The Gemini-partner 20-min runs (build_gemini.py), shared with full.html.
 const SOURCES = [
-  { label: "녹음된 대화 (20분)", file: "full.json?v=12021300", partner: "상대 (녹음)" },
+  { label: "LLM 상대와 대화 (20분)", file: "full.json?v=12021400", partner: "LLM 상대" },
 ];
 const loaded = {};
 
@@ -146,7 +146,7 @@ function render() {
     const node = el("section", "column");
     const head = el("div", "column-head");
     head.append(el("h2", "", row.setting));
-    // The partner is one recording shared by every run of the conversation.
+    // Each run has its own partner, since the LLM answers what the model said.
     const userClip = (row.user_audio || example.user_audio)[minute];
     const column = { from, bubbles: [], userClip, modelClip: row.audio[minute] };
     if (column.modelClip && column.userClip) {
