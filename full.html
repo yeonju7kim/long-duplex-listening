@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Long Duplex Full Replays</title>
-<link rel="stylesheet" href="style.css?v=12031700">
+<link rel="stylesheet" href="style.css?v=12031800">
 </head>
 <body>
 <header>
@@ -16,7 +16,7 @@
   <ul class="how">
     <li>왼쪽 귀는 상대(Gemini가 쓴 말을 TTS로 읽음), 오른쪽 귀는 모델입니다. 아래 막대에서 한쪽만 끌 수 있습니다.</li>
     <li>상대가 모델 말에 대답하므로, 설정마다 대화 내용이 달라집니다. 설정을 바꾸면 같은 시각에서 이어 들려줍니다.</li>
-    <li>20분이 되기 전에 끝난 run은 버튼에 끝난 시각이 표시됩니다. Lychee는 모델이 담을 수 있는 최대 길이(16k 토큰)에 약 11분에 닿아 그 뒤로 말을 못 하고, 3분 침묵 뒤 끝납니다.</li>
+    <li>20분이 되기 전에 끝난 run은 버튼에 끝난 시각이 표시됩니다. Lychee는 모델이 담을 수 있는 최대 길이(16k 토큰)에 약 11분에 닿아 그 뒤로 말을 못 하고, 3분 침묵 뒤 끝납니다. Lychee는 같은 설정으로 한 번 더 돌린 run도 "(재시도)"로 함께 넣었습니다.</li>
     <li>상대 설정을 고친 뒤(12/2 14:40 이후) 끝까지 돈 run만 보입니다. 그중에서도 상대가 이상하게 군 대화는 뺐습니다:
       작별 인사만 반복(전체 말의 20% 이상), "Call ends." 같은 통화 종료를 두 번 이상 말함, 같은 문장을 네 번 이상 반복.</li>
     <li>run을 고르면 옆에 대화가 글로 나옵니다. 기본은 실제 소리를 Whisper(large-v3)로 받아 적은 글이고, 각 run이 남긴 대화 기록으로도 바꿔 볼 수 있습니다. 글을 누르면 그 지점부터 들립니다.</li>
@@ -55,6 +55,6 @@
     <span id="mute"></span>
   </div>
 </div>
-<script src="full.js?v=12031700"></script>
+<script src="full.js?v=12031800"></script>
 </body>
 </html>
