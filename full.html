@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Long Duplex Full Replays</title>
-<link rel="stylesheet" href="style.css?v=12032130">
+<link rel="stylesheet" href="style.css?v=12090800">
 </head>
 <body>
 <header>
@@ -27,7 +27,7 @@
       <dt>Baseline</dt><dd>원래 모델 그대로</dd>
       <dt>IAP</dt><dd>대화 맨 처음 프레임을 attention에 계속 남겨 두는 방법 (attention sink 고정)</dd>
       <dt>DRP+</dt><dd>반복 억제(DRP)인데, 모델이 거의 안 쓸 단어까지 억지로 고르지 않게 고친 버전</dd>
-      <dt>IAP+DRP+</dt><dd>둘을 함께 쓴 설정 (Moshi, PersonaPlex는 침묵 조절 장치도 함께 사용)</dd>
+      <dt>IAP+DRP+</dt><dd>둘을 함께 쓴 설정 (Moshi, PersonaPlex는 침묵 조절 장치도 함께 사용. Haru, Nemotron은 맨 처음 프레임과 최근 60초만 남기고 그 사이는 지움)</dd>
     </dl>
   </details>
 </header>
@@ -55,6 +55,6 @@
     <span id="mute"></span>
   </div>
 </div>
-<script src="full.js?v=12032130"></script>
+<script src="full.js?v=12090800"></script>
 </body>
 </html>
