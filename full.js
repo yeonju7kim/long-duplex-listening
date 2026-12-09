@@ -2,7 +2,7 @@
 // beside it follows playback, and clicking a line seeks there.
 const audio = new Audio();
 const mute = { user: false, model: false };
-let graph = null, data = null, current = null, lines = [];
+let graph = null, data = null, current = null, lines = [], summaries = {};
 const state = { example: 0, text: "asr" };
 const $ = id => document.getElementById(id);
 // Repeated mistakes marked by build_gemini.py on each model line: [kind, time of the line it repeats].
@@ -50,7 +50,28 @@ function start(example, model, row) {
   $("now").textContent = `${example.label} · ${model} · ${row.setting}`;
   jumps();
   mark();
+  summary();
   transcript();
+}
+
+// What goes wrong in this run, written by Claude from its transcripts (summaries.json,
+// keyed by the run's mp3 name). Hidden when the run was redone after it was written.
+function summary() {
+  const { row } = current;
+  const s = summaries[row.full.split("/").pop().replace(/\.mp3$/, "")];
+  const box = $("summary");
+  box.hidden = !(s && s.end_s === row.end_s && row.asr && s.n_lines === row.asr.model.length);
+  if (box.hidden) return;
+  $("summary-head").textContent = s.headline;
+  const list = $("summary-points");
+  list.innerHTML = "";
+  for (const [t, text] of s.points) {
+    const at = el("button", "", mmss(t));
+    at.addEventListener("click", () => { audio.currentTime = Math.max(0, t - 0.3); audio.play(); });
+    const item = el("li");
+    item.append(at, text);
+    list.append(item);
+  }
 }
 
 // Whisper hears the actual audio; the run's own log is what each side meant to say.
@@ -237,4 +258,7 @@ function render() {
 }
 
 muteButtons();
-fetch("full.json?v=12091100").then(r => r.json()).then(d => { data = d; render(); });
+Promise.all([
+  fetch("full.json?v=12091100").then(r => r.json()),
+  fetch("summaries.json?v=12091200").then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+]).then(([d, s]) => { data = d; summaries = s; render(); });
