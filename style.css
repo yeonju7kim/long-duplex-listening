@@ -2,21 +2,21 @@
   --bg: #fafaf8; --card: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e4e4e0;
   --accent: #2f5bd3; --accent-soft: #e8eefc;
   --ok: #2e8b57; --warn: #c98a00; --bad: #c0392b; --quiet-bg: #f1f1ee;
-  --echo: #c0392b; --self: #b07400; --bye: #7b4fc9;
+  --echo: #c0392b; --self: #b07400; --bye: #7b4fc9; --habit: #157a74;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #161618; --card: #1f1f22; --text: #ececee; --muted: #9a9aa2; --line: #33333a;
     --accent: #7f9cff; --accent-soft: #263055;
     --ok: #4cc38a; --warn: #e3b341; --bad: #ff6b5e; --quiet-bg: #2a2a2e;
-    --echo: #ff6b5e; --self: #e3b341; --bye: #b99cff;
+    --echo: #ff6b5e; --self: #e3b341; --bye: #b99cff; --habit: #4fd1c5;
   }
 }
 :root[data-theme="dark"] {
   --bg: #161618; --card: #1f1f22; --text: #ececee; --muted: #9a9aa2; --line: #33333a;
   --accent: #7f9cff; --accent-soft: #263055;
   --ok: #4cc38a; --warn: #e3b341; --bad: #ff6b5e; --quiet-bg: #2a2a2e;
-  --echo: #ff6b5e; --self: #e3b341; --bye: #b99cff;
+  --echo: #ff6b5e; --self: #e3b341; --bye: #b99cff; --habit: #4fd1c5;
 }
 * { box-sizing: border-box; }
 body {
@@ -192,3 +192,16 @@ nav.sub button { padding: 5px 11px; font-size: 0.9rem; }
   padding: 0 6px; border-radius: 4px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent);
 }
 .summary .note { margin: 6px 0 0; font-size: 0.75rem; }
+/* habitual openings and endings of the model's lines */
+.habit { --kind: var(--habit); }
+mark.habit {
+  color: inherit; border-radius: 3px; padding: 0 1px;
+  background: color-mix(in srgb, var(--habit) 20%, transparent); box-shadow: inset 0 -2px 0 var(--habit);
+}
+.habits {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; margin: 0;
+  padding: 6px 12px 8px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted);
+}
+.habits[hidden] { display: none; }
+.habits b, .habits mark { color: var(--text); }
+.habits b:not(:first-child) { margin-left: 8px; }

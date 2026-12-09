@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Long Duplex Full Replays</title>
-<link rel="stylesheet" href="style.css?v=12091200">
+<link rel="stylesheet" href="style.css?v=12091300">
 </head>
 <body>
 <header>
@@ -40,6 +40,7 @@
       <dt><span class="mistake-tag echo">상대 말 따라 함</span></dt><dd>모델 말의 단어 60% 이상이 25초 안에 상대가 한 말에 같은 순서로 들어 있음 (받아 적기에서 한두 단어가 달라도 셈)</dd>
       <dt><span class="mistake-tag self">자기 말 반복</span></dt><dd>3분 안에 모델이 한 말(최근 6개) 중 하나와 60% 이상 같음</dd>
       <dt><span class="mistake-tag bye">작별 인사</span></dt><dd>bye, take care, until next time 같은 작별 표현이 들어 있음</dd>
+      <dt><mark class="habit">같은 시작 · 같은 끝</mark></dt><dd>모델 말의 첫 두 단어, 또는 마지막 문장의 끝 세 단어가 그 run에서 4줄 이상, 모델 말의 10% 이상과 똑같음 (예: "Yeah, it's…"로 시작, "…feel free to ask"로 끝남). 글에서는 그 부분에 색이 칠해지고, 글 위에 자주 쓰는 문구와 줄 수가 나옵니다</dd>
     </dl>
     <p class="note">단어만 비교하는 자동 표시라 거칩니다. 4단어 미만의 짧은 말은 따라 하기·반복으로 세지 않고, 뜻은 맞지만 엉뚱한 말이나 알아들을 수 없는 말은 잡지 못합니다.</p>
   </details>
@@ -56,6 +57,7 @@
         <ul id="summary-points"></ul>
         <p class="note">Claude가 받아 적은 글과 대화 기록을 읽고 쓴 요약입니다. 소리는 듣지 않았습니다. 시각을 누르면 그 지점부터 들립니다.</p>
       </details>
+      <p id="habits" class="habits" hidden></p>
     </div>
     <div id="tlines" class="messages"></div>
   </aside>
@@ -76,6 +78,6 @@
     <span id="mute"></span>
   </div>
 </div>
-<script src="full.js?v=12091200"></script>
+<script src="full.js?v=12091300"></script>
 </body>
 </html>

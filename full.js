@@ -95,8 +95,9 @@ function transcript() {
   const box = $("tlines");
   box.innerHTML = "";
   const chosen = texts[state.text], marks = (row.marks && row.marks[state.text]) || [];
+  const habit = habits(chosen.model);
   lines = [...chosen.user.map(([t, text]) => ({ t, text, who: "user" })),
-           ...chosen.model.map(([t, text], i) => ({ t, text, who: "model", mark: marks[i] }))]
+           ...chosen.model.map(([t, text], i) => ({ t, text, who: "model", mark: marks[i], habit: habit.lines[i] }))]
     .sort((a, b) => a.t - b.t);
   for (const line of lines) {
     line.node = el("div", "bubble seek " + line.who);
@@ -113,11 +114,12 @@ function transcript() {
       }
       line.node.append(tag);
     }
-    line.node.append(el("p", "", line.text));
+    line.node.append(line.habit ? marked(line.text, line.habit) : el("p", "", line.text));
     line.node.addEventListener("click", () => { audio.currentTime = Math.max(0, line.t - 0.3); audio.play(); });
     box.append(line.node);
   }
   $("transcript").hidden = false;
+  habitLine(habit, chosen.model);
   timeline(marks, chosen.model);
   follow(true);
 }
@@ -150,7 +152,71 @@ function counts(row) {
     const n = marks.filter(m => m && m[0] === kind).length;
     if (n) node.append(el("span", "count " + kind, `${KINDS[kind]} ${n}`));
   }
+  const habit = habits((row.asr && row.asr.model) || row.utterances);
+  for (const [side, label] of HABIT_LABELS) {
+    const n = habit.lines.filter(h => h[side]).length;
+    if (n) node.append(el("span", "count habit", `${label} ${n}`));
+  }
   return node;
+}
+
+// Habitual openings and endings: a line's first two words, or the last three words of
+// its final sentence, shared by at least HABIT_MIN lines and HABIT_SHARE of the run's
+// model lines.  Each span is [key, start, end] in the line's text.
+const HABIT_MIN = 4, HABIT_SHARE = 0.1;
+const HABIT_LABELS = [["open", "같은 시작"], ["close", "같은 끝"]];
+function wordsIn(text, offset = 0) {
+  return [...text.toLowerCase().matchAll(/[a-z0-9']+/g)]
+    .map(m => [m[0], offset + m.index, offset + m.index + m[0].length]);
+}
+function habits(said) {
+  const lines = said.map(([, text]) => {
+    const words = wordsIn(text);
+    const sentences = [...text.matchAll(/[^.?!]+/g)].map(m => wordsIn(m[0], m.index)).filter(s => s.length);
+    const end = sentences.length ? sentences[sentences.length - 1].slice(-3) : [];
+    return {
+      open: words.length >= 3 ? [`${words[0][0]} ${words[1][0]}`, words[0][1], words[1][2]] : null,
+      close: end.length === 3 ? [end.map(w => w[0]).join(" "), end[0][1], end[2][2]] : null,
+    };
+  });
+  const keep = {};
+  for (const [side] of HABIT_LABELS) {
+    const n = new Map();
+    for (const h of lines) if (h[side]) n.set(h[side][0], (n.get(h[side][0]) || 0) + 1);
+    keep[side] = new Map([...n].filter(([, c]) => c >= HABIT_MIN && c >= HABIT_SHARE * said.length));
+    for (const h of lines) if (h[side] && !keep[side].has(h[side][0])) h[side] = null;
+  }
+  return { lines, keep };
+}
+
+// The line's text with its habitual opening and ending wrapped in <mark>.
+function marked(text, habit) {
+  const p = el("p");
+  let at = 0;
+  for (const span of [habit.open, habit.close]) {
+    if (!span || span[1] < at) continue;  // an ending inside the opening stays unmarked
+    p.append(text.slice(at, span[1]), el("mark", "habit", text.slice(span[1], span[2])));
+    at = span[2];
+  }
+  p.append(text.slice(at));
+  return p;
+}
+
+// Above the transcript: each habitual phrase as first said, with how many lines use it.
+function habitLine(habit, said) {
+  const box = $("habits");
+  box.innerHTML = "";
+  for (const [side, label] of HABIT_LABELS) {
+    const phrases = [...habit.keep[side]].sort((a, b) => b[1] - a[1]);
+    if (!phrases.length) continue;
+    box.append(el("b", "", `자주 쓰는 ${side === "open" ? "시작" : "끝"}`));
+    for (const [key, n] of phrases) {
+      const i = habit.lines.findIndex(h => h[side] && h[side][0] === key);
+      const [, start, end] = habit.lines[i][side];
+      box.append(el("mark", "habit", said[i][1].slice(start, end)), el("span", "", `${n}줄`));
+    }
+  }
+  box.hidden = !box.childElementCount;
 }
 
 // Scroll only when the current line changes, so reading ahead is not undone.
