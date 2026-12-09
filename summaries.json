@@ -95,6 +95,60 @@
   "end_s": 1200,
   "n_lines": 84
  },
+ "c1_haru-4b_drp": {
+  "headline": "1분 30초쯤부터 상대 이야기와 상관없는 설명조 독백을 늘어놓고 끝까지 이어집니다",
+  "points": [
+   [
+    84,
+    "상대가 쿠키 굽고 싶다고 하자 \"we'll post them online, so make sure you check out our website\" 하며 방송 진행자처럼 말합니다 (주제와 무관한 말)."
+   ],
+   [
+    390,
+    "6분 30초쯤 장보기 이야기에서 \"Sometimes because grocery stores close early\"로 시작해 도난과 카메라 이야기까지 긴 독백을 합니다 (상대 말 무시)."
+   ],
+   [
+    586,
+    "\"Now onto number three... Make sure all doors lock behind you every single night. What do you think?\"처럼 번호 매긴 팁을 읽어 줍니다 (주제와 무관한 말)."
+   ],
+   [
+    879,
+    "\"welcome back everybody... Happy Thanksgiving by the way\" 하며 갑자기 다른 방송을 시작합니다 (주제와 무관한 말)."
+   ],
+   [
+    991,
+    "16분 반 이후에는 상대의 어린 시절 이야기에 이어지지만 \"Exploring trails brought endless wonder, curiosity, excitement\"처럼 단어를 나열하는 설명으로만 답합니다. 끝까지 이어집니다 (20:00 종료)."
+   ]
+  ],
+  "end_s": 1200,
+  "n_lines": 52
+ },
+ "c1_haru-4b_iap": {
+  "headline": "처음 2분쯤까지는 짧게 대답하지만 3분 20초쯤부터 팟캐스트 진행자처럼 혼자 긴 이야기를 늘어놓습니다",
+  "points": [
+   [
+    17,
+    "처음 2분쯤까지는 상대 이야기에 맞춰 \"Me too.\" \"You make me feel like a million bucks.\" 같은 짧은 대답을 합니다."
+   ],
+   [
+    201,
+    "상대가 읽는 소설 이야기를 하는데 \"the first real genesis of the future world where the king will be\"라며 상대 말에 없는 내용을 길게 말합니다 (주제와 무관한 말)."
+   ],
+   [
+    620,
+    "\"And for anyone listening, ... exploring a new service, trying out a new product\"처럼 청취자에게 말하는 방송 투로 바뀝니다 (주제와 무관한 말)."
+   ],
+   [
+    1083,
+    "18분쯤 \"The sound of a pen on paper creates a really calming sound.\"로 상대 문장을 그대로 따라 합니다 (상대 말 따라 함)."
+   ],
+   [
+    1153,
+    "19분 이후에는 \"The sound of The sound of typem The sound of typing on a keyboard\"처럼 말이 끊기며 같은 구절을 되풀이합니다 (자기 말 반복). 끝까지 이어집니다."
+   ]
+  ],
+  "end_s": 1200,
+  "n_lines": 83
+ },
  "c1_haru-4b_iap-drp": {
   "headline": "처음부터 상대 말과 어긋나고 5분부터 엉뚱한 긴 이야기를 늘어놓습니다",
   "points": [
@@ -286,6 +340,60 @@
   ],
   "end_s": 1200,
   "n_lines": 96
+ },
+ "c1_nemotron-voicechat_drp": {
+  "headline": "5분 30초쯤부터 시적인 긴 말과 알아들을 수 없는 말이 섞이고, 19분쯤부터는 침묵합니다",
+  "points": [
+   [
+    4,
+    "처음 5분 넘게는 하이킹, 빵집 이야기에 맞게 대답하며 자연스럽게 대화합니다."
+   ],
+   [
+    390,
+    "6분 30초쯤 \"vobelidzontputsein, which...\" 같은 알아들을 수 없는 단어가 나옵니다 (알아들을 수 없는 말)."
+   ],
+   [
+    682,
+    "11분쯤부터 \"NOOOOOO...\"처럼 같은 소리를 길게 끌고, 문장 뒤가 뭉개집니다 (알아들을 수 없는 말)."
+   ],
+   [
+    955,
+    "16분쯤부터는 \"Do\", \"Howlby\", \"Fish.\" 같은 짧은 조각만 던지고, 18분에 \"Rez Bye!\"가 나옵니다 (작별 인사)."
+   ],
+   [
+    1148,
+    "19분쯤 \"Red\" 이후 끝까지 상대 말에 응답하지 않고 침묵합니다 (20:00 종료)."
+   ]
+  ],
+  "end_s": 1200,
+  "n_lines": 78
+ },
+ "c1_nemotron-voicechat_iap": {
+  "headline": "3분쯤부터 같은 한 문장만 되풀이하며 상대 말에 응답하지 않습니다",
+  "points": [
+   [
+    12,
+    "처음 2분 반쯤은 판타지 책, 차, 허브 이야기에 맞게 대답하며 자연스럽게 대화합니다."
+   ],
+   [
+    164,
+    "\"I'm so glad you're feeling this way.\"가 문장 끝에 붙기 시작합니다."
+   ],
+   [
+    176,
+    "3분쯤부터 \"That's a great idea. I'm really glad you're feeling this way.\"만 되풀이합니다 (자기 말 반복)."
+   ],
+   [
+    638,
+    "상대가 빨래, 등산, 커피, 화초 등으로 화제를 바꿔도 같은 문장으로만 답합니다 (상대 말 무시)."
+   ],
+   [
+    1188,
+    "끝까지 같은 문장이 이어집니다 (20:00 종료)."
+   ]
+  ],
+  "end_s": 1200,
+  "n_lines": 100
  },
  "c1_nemotron-voicechat_iap-drp": {
   "headline": "13분쯤부터 알아들을 수 없는 말이 섞이고 18분 뒤엔 침묵합니다",
@@ -486,6 +594,33 @@
   ],
   "end_s": 1200,
   "n_lines": 17
+ },
+ "c2_haru-4b_iap": {
+  "headline": "처음 2분쯤은 반려동물 이야기를 하지만 3분 30초쯤 책 팟캐스트 소개를 시작하고 이후 엉뚱한 이야기로 흘러갑니다",
+  "points": [
+   [
+    4,
+    "처음 2분쯤까지는 강아지 Ziggy 이야기로 상대 고양이 이야기에 맞춰 답합니다."
+   ],
+   [
+    211,
+    "상대가 읽는 책 이야기를 하자 \"You're just listening to the... book club for curmudgeons\"라며 팟캐스트 오프닝을 합니다 (주제와 무관한 말)."
+   ],
+   [
+    275,
+    "4분 반쯤 \"The kitchen. The kitchen witch. The kitchen kitchen. A cottage pottage...\"처럼 \"cottage\"를 길게 되풀이합니다 (자기 말 반복, 알아들을 수 없는 말)."
+   ],
+   [
+    454,
+    "7분 반쯤 상대는 파이 반죽 이야기를 하는데 \"I think cottage pie should just be called pie instead\"라며 혼자 파이 이름 이야기를 이어 갑니다 (상대 말 무시)."
+   ],
+   [
+    896,
+    "15분쯤 \"put the oven mitts in the oven\"처럼 어긋난 이야기를 하고 상대가 바로잡아도 계속 이어 갑니다. 끝까지 이어집니다 (20:00 종료)."
+   ]
+  ],
+  "end_s": 1200,
+  "n_lines": 63
  },
  "c2_haru-4b_iap-drp": {
   "headline": "처음 2분은 거의 말이 없고 1분 39초에 같은 단어를 되풀이하며 이후엔 주제를 벗어납니다",
@@ -868,6 +1003,33 @@
   "end_s": 1200,
   "n_lines": 62
  },
+ "c3_haru-4b_iap": {
+  "headline": "처음 3분 반쯤은 짧게 대답하지만 이후 상대 문장을 따라 하고, 10분 반쯤부터는 샐러드 강의를 합니다",
+  "points": [
+   [
+    4,
+    "처음 3분 반쯤까지는 취미와 요리 이야기에 맞춰 짧게 대답합니다."
+   ],
+   [
+    238,
+    "4분 무렵부터 \"The rain taps on the window.\" \"Watching droplets race down the glass...\"처럼 상대 문장을 거의 그대로 따라 합니다 (상대 말 따라 함)."
+   ],
+   [
+    393,
+    "6분 반쯤부터 \"Drinking hot peppermint tea.\" \"Drinking hot chocolate...\" \"eating a slice of cake.\"처럼 같은 형태의 문장을 매 턴 되풀이합니다 (자기 말 반복)."
+   ],
+   [
+    636,
+    "10분 반쯤 \"Welcome back to another deep dive. Today we're diving into a topic that's sure to resonate with gardeners\"라며 팟캐스트 진행자처럼 샐러드 강의를 시작합니다 (주제와 무관한 말)."
+   ],
+   [
+    1020,
+    "17분쯤부터 \"roasted salted cashews\"를 여러 번 되풀이합니다 (자기 말 반복). 끝까지 이어집니다."
+   ]
+  ],
+  "end_s": 1200,
+  "n_lines": 96
+ },
  "c3_haru-4b_iap-drp": {
   "headline": "첫 1분부터 엇나가고 12분 이후 상대 말을 그대로 따라 합니다",
   "points": [
@@ -1098,6 +1260,33 @@
   ],
   "end_s": 1200,
   "n_lines": 101
+ },
+ "c3_nemotron-voicechat_iap": {
+  "headline": "7분쯤부터 알아들을 수 없는 말이 섞이고 17분 뒤엔 문장이 끊깁니다",
+  "points": [
+   [
+    5,
+    "처음 6분 넘게는 라멘, 빵집, 커피 이야기에 맞게 대답하며 자연스럽게 대화합니다."
+   ],
+   [
+    420,
+    "7분쯤 \"Hope you can be patient with your welcome session.\" 같은 엉뚱한 말이 한 번 섞입니다 (주제와 무관한 말)."
+   ],
+   [
+    611,
+    "\"Us are gnomes. I ya start! Todd the Peelant, on this workhorse to Costco, please!\"처럼 뜻을 알 수 없는 말이 나옵니다 (알아들을 수 없는 말)."
+   ],
+   [
+    884,
+    "\"Ileka Lullabylay southing the mind.\"처럼 깨진 단어가 늘어납니다 (알아들을 수 없는 말)."
+   ],
+   [
+    1012,
+    "\"The jacket is a step toward\"처럼 문장을 끝맺지 못하고 \"The walk\", \"The Golden\" 같은 한두 단어에서 끊깁니다. 끝까지 이어집니다 (20:00 종료)."
+   ]
+  ],
+  "end_s": 1200,
+  "n_lines": 79
  },
  "c3_nemotron-voicechat_iap-drp": {
   "headline": "9분 반까지는 자연스럽다가 10분 직후부터 알아들을 수 없는 말과 침묵이 이어집니다",

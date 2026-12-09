@@ -325,6 +325,6 @@ function render() {
 
 muteButtons();
 Promise.all([
-  fetch("full.json?v=12091100").then(r => r.json()),
-  fetch("summaries.json?v=12091200").then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+  fetch("full.json?v=12091430").then(r => r.json()),
+  fetch("summaries.json?v=12091430").then(r => (r.ok ? r.json() : {})).catch(() => ({})),
 ]).then(([d, s]) => { data = d; summaries = s; render(); });
