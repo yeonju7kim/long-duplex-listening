@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Long Duplex Full Replays</title>
-<link rel="stylesheet" href="style.css?v=12090900">
+<link rel="stylesheet" href="style.css?v=12091100">
 </head>
 <body>
 <header>
@@ -21,6 +21,8 @@
       상대가 작별 인사만 반복(상대 말의 20% 이상), "Call ends." 같은 통화 종료를 두 번 이상 말함, 같은 문장을 네 번 이상 반복.
       모델이 스스로 작별 인사를 반복하는 것은 모델 쪽 붕괴라서 빼지 않았습니다 (예: PersonaPlex IAP+DRP+ 주제 1·2는 3~5분부터 작별 인사를 시작해 모델 말의 40% 넘게가 작별 인사).</li>
     <li>run을 고르면 옆에 대화가 글로 나옵니다. 기본은 실제 소리를 Whisper(large-v3)로 받아 적은 글이고, 각 run이 남긴 대화 기록으로도 바꿔 볼 수 있습니다. 글을 누르면 그 지점부터 들립니다.</li>
+    <li>모델이 되풀이하는 실수는 <b>색으로 표시</b>합니다: 글에는 꼬리표, 재생 막대 아래에는 눈금, run 버튼에는 개수.
+      꼬리표의 "← 시각"을 누르면 따라 하거나 반복한 원래 말을 들을 수 있습니다.</li>
   </ul>
   <details class="legend">
     <summary>설정 이름이 뜻하는 것</summary>
@@ -30,6 +32,15 @@
       <dt>DRP+</dt><dd>반복 억제(DRP)인데, 모델이 거의 안 쓸 단어까지 억지로 고르지 않게 고친 버전</dd>
       <dt>IAP+DRP+</dt><dd>둘을 함께 쓴 설정 (Moshi, PersonaPlex는 침묵 조절 장치도 함께 사용. Haru, Nemotron은 맨 처음 프레임과 최근 60초만 남기고 그 사이는 지움)</dd>
     </dl>
+  </details>
+  <details class="legend">
+    <summary>실수 표시가 뜻하는 것</summary>
+    <dl>
+      <dt><span class="mistake-tag echo">상대 말 따라 함</span></dt><dd>모델 말의 단어 60% 이상이 25초 안에 상대가 한 말에 같은 순서로 들어 있음 (받아 적기에서 한두 단어가 달라도 셈)</dd>
+      <dt><span class="mistake-tag self">자기 말 반복</span></dt><dd>3분 안에 모델이 한 말(최근 6개) 중 하나와 60% 이상 같음</dd>
+      <dt><span class="mistake-tag bye">작별 인사</span></dt><dd>bye, take care, until next time 같은 작별 표현이 들어 있음</dd>
+    </dl>
+    <p class="note">단어만 비교하는 자동 표시라 거칩니다. 4단어 미만의 짧은 말은 따라 하기·반복으로 세지 않고, 뜻은 맞지만 엉뚱한 말이나 알아들을 수 없는 말은 잡지 못합니다.</p>
   </details>
 </header>
 
@@ -51,11 +62,12 @@
     <span id="clock" class="clock"></span>
   </div>
   <input id="seek" type="range" min="0" max="1200" step="1" value="0" aria-label="재생 위치">
+  <div id="marks" class="marks" hidden title="실수 표시 (누르면 그 지점으로)"></div>
   <div class="player-row small">
     <span id="jumps"></span>
     <span id="mute"></span>
   </div>
 </div>
-<script src="full.js?v=12090900"></script>
+<script src="full.js?v=12091100"></script>
 </body>
 </html>

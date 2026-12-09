@@ -5,6 +5,8 @@ const mute = { user: false, model: false };
 let graph = null, data = null, current = null, lines = [];
 const state = { example: 0, text: "asr" };
 const $ = id => document.getElementById(id);
+// Repeated mistakes marked by build_gemini.py on each model line: [kind, time of the line it repeats].
+const KINDS = { echo: "상대 말 따라 함", self: "자기 말 반복", bye: "작별 인사" };
 
 function mmss(seconds) {
   const m = Math.floor(seconds / 60), s = Math.floor(seconds % 60);
@@ -71,18 +73,63 @@ function transcript() {
   }
   const box = $("tlines");
   box.innerHTML = "";
-  const chosen = texts[state.text];
+  const chosen = texts[state.text], marks = (row.marks && row.marks[state.text]) || [];
   lines = [...chosen.user.map(([t, text]) => ({ t, text, who: "user" })),
-           ...chosen.model.map(([t, text]) => ({ t, text, who: "model" }))].sort((a, b) => a.t - b.t);
+           ...chosen.model.map(([t, text], i) => ({ t, text, who: "model", mark: marks[i] }))]
+    .sort((a, b) => a.t - b.t);
   for (const line of lines) {
     line.node = el("div", "bubble seek " + line.who);
     line.node.append(el("span", "who", `${line.who === "user" ? "LLM 상대" : model} · ${mmss(line.t)}`));
+    if (line.mark) {
+      const [kind, at] = line.mark;
+      line.node.classList.add("mistake", kind);
+      const tag = el("span", "mistake-tag " + kind, KINDS[kind]);
+      if (at !== null) {  // the earlier line it repeats; click to hear that one
+        const ref = el("button", "", `← ${mmss(at)}`);
+        ref.title = `${mmss(at)}에 ${kind === "echo" ? "상대가" : "모델이"} 한 말`;
+        ref.addEventListener("click", e => { e.stopPropagation(); audio.currentTime = Math.max(0, at - 0.3); audio.play(); });
+        tag.append(ref);
+      }
+      line.node.append(tag);
+    }
     line.node.append(el("p", "", line.text));
     line.node.addEventListener("click", () => { audio.currentTime = Math.max(0, line.t - 0.3); audio.play(); });
     box.append(line.node);
   }
   $("transcript").hidden = false;
+  timeline(marks, chosen.model);
   follow(true);
+}
+
+// Where the marked lines fall in the run, as ticks under the seek bar.
+function timeline(marks, said) {
+  const strip = $("marks");
+  strip.innerHTML = "";
+  const end = current.row.end_s;
+  marks.forEach((mark, i) => {
+    if (!mark) return;
+    const tick = el("span", "tick " + mark[0]);
+    tick.style.left = `${(100 * said[i][0]) / end}%`;
+    tick.title = `${mmss(said[i][0])} ${KINDS[mark[0]]}`;
+    strip.append(tick);
+  });
+  strip.hidden = !strip.childElementCount;
+}
+$("marks").addEventListener("click", e => {
+  const box = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = ((e.clientX - box.left) / box.width) * current.row.end_s;
+  audio.play();
+});
+
+// Per run, how many model lines carry each mark (Whisper text when there is one).
+function counts(row) {
+  const marks = (row.marks && (row.marks.asr || row.marks.log)) || [];
+  const node = el("span", "counts");
+  for (const kind of Object.keys(KINDS)) {
+    const n = marks.filter(m => m && m[0] === kind).length;
+    if (n) node.append(el("span", "count " + kind, `${KINDS[kind]} ${n}`));
+  }
+  return node;
 }
 
 // Scroll only when the current line changes, so reading ahead is not undone.
@@ -170,6 +217,7 @@ function render() {
       b.row = row;
       b.append(el("span", "run-name", row.setting));
       if (!row.complete) b.append(el("span", "when", `${mmss(row.end_s)}에 끝남`));
+      b.append(counts(row));
       b.addEventListener("click", () => {
         if (current && current.row === row) audio.paused ? audio.play() : audio.pause();
         else start(example, group.model, row);
@@ -189,4 +237,4 @@ function render() {
 }
 
 muteButtons();
-fetch("full.json?v=12090900").then(r => r.json()).then(d => { data = d; render(); });
+fetch("full.json?v=12091100").then(r => r.json()).then(d => { data = d; render(); });

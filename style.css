@@ -2,18 +2,21 @@
   --bg: #fafaf8; --card: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e4e4e0;
   --accent: #2f5bd3; --accent-soft: #e8eefc;
   --ok: #2e8b57; --warn: #c98a00; --bad: #c0392b; --quiet-bg: #f1f1ee;
+  --echo: #c0392b; --self: #b07400; --bye: #7b4fc9;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #161618; --card: #1f1f22; --text: #ececee; --muted: #9a9aa2; --line: #33333a;
     --accent: #7f9cff; --accent-soft: #263055;
     --ok: #4cc38a; --warn: #e3b341; --bad: #ff6b5e; --quiet-bg: #2a2a2e;
+    --echo: #ff6b5e; --self: #e3b341; --bye: #b99cff;
   }
 }
 :root[data-theme="dark"] {
   --bg: #161618; --card: #1f1f22; --text: #ececee; --muted: #9a9aa2; --line: #33333a;
   --accent: #7f9cff; --accent-soft: #263055;
   --ok: #4cc38a; --warn: #e3b341; --bad: #ff6b5e; --quiet-bg: #2a2a2e;
+  --echo: #ff6b5e; --self: #e3b341; --bye: #b99cff;
 }
 * { box-sizing: border-box; }
 body {
@@ -154,6 +157,27 @@ nav.sub button { padding: 5px 11px; font-size: 0.9rem; }
 .transcript-head { border-bottom: 1px solid var(--line); }
 .transcript-head nav { padding: 10px 12px; max-width: none; }
 .transcript .messages { max-height: none; flex: 1; position: relative; }
+/* repeated mistakes on the model's lines, run buttons and the seek bar */
+.echo { --kind: var(--echo); }
+.self { --kind: var(--self); }
+.bye { --kind: var(--bye); }
+.bubble.mistake { box-shadow: inset 3px 0 0 var(--kind); }
+.mistake-tag {
+  display: inline-flex; align-items: center; gap: 4px; margin-left: 6px;
+  font-size: 0.7rem; font-weight: 600; color: var(--kind);
+  border: 1px solid var(--kind); border-radius: 4px; padding: 0 5px;
+}
+.legend + .legend { margin-top: 8px; }
+.legend dt .mistake-tag { margin-left: 0; }
+.legend .note { margin: 6px 0 2px; font-size: 0.85rem; }
+.mistake-tag button {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline;
+}
+.counts { display: flex; flex-wrap: wrap; gap: 4px; }
+.count { font-size: 0.7rem; font-weight: 600; color: var(--kind); background: var(--card); border-radius: 4px; padding: 0 5px; }
+.marks { position: relative; height: 10px; margin: 2px 8px 0; background: var(--quiet-bg); border-radius: 3px; cursor: pointer; }
+.marks[hidden] { display: none; }
+.marks .tick { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--kind); }
 @media (max-width: 860px) {
   .layout { grid-template-columns: 1fr; }
   .transcript { order: -1; position: static; max-height: 60vh; }
