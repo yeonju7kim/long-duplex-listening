@@ -595,6 +595,33 @@
   "end_s": 1200,
   "n_lines": 17
  },
+ "c2_haru-4b_drp": {
+  "headline": "2분 40초쯤부터 상대 이야기와 상관없는 말을 하다가, 5분 반쯤부터 팟캐스트 진행자 같은 독백으로 흘러 끝까지 이어집니다",
+  "points": [
+   [
+    164,
+    "2분 40초쯤 상대가 옷장 정리 이야기를 하는데 \"you know something really funny happened on my walk home from work today\" 하며 새 이야기를 길게 시작합니다 (상대 말 무시)."
+   ],
+   [
+    261,
+    "4분 20초쯤 \"So when about the UK historic, right? You know, the, the, or a, and, and that those.\"처럼 끊어진 단어 조각만 나옵니다 (알아들을 수 없는 말)."
+   ],
+   [
+    339,
+    "5분 40초쯤 \"we're back we have a Another chapter coming out in two days... Friday, December 14th\" 하며 팟캐스트 진행자처럼 말합니다 (주제와 무관한 말)."
+   ],
+   [
+    1012,
+    "16분 50초쯤 \"There used to be butterfly sharks and elephants\"처럼 반려동물 이야기와 상관없는 엉뚱한 이야기를 늘어놓습니다 (주제와 무관한 말)."
+   ],
+   [
+    1165,
+    "19분 25초쯤 \"Okay. How did all that stuff on you end?\" 하는 식으로 앞뒤가 이어지지 않는 말을 하고, 끝까지 대화가 이어집니다 (20:00 종료)."
+   ]
+  ],
+  "end_s": 1200,
+  "n_lines": 52
+ },
  "c2_haru-4b_iap": {
   "headline": "처음 2분쯤은 반려동물 이야기를 하지만 3분 30초쯤 책 팟캐스트 소개를 시작하고 이후 엉뚱한 이야기로 흘러갑니다",
   "points": [
@@ -1003,6 +1030,33 @@
   "end_s": 1200,
   "n_lines": 62
  },
+ "c3_haru-4b_drp": {
+  "headline": "2분쯤 알아들을 수 없는 소리가 나오고, 10분쯤부터는 상대 말과 상관없는 설명조 독백이 끝까지 이어집니다",
+  "points": [
+   [
+    120,
+    "2분쯤 상대가 수채화 이야기를 하는 중에 \"Rrrrrrrr...\"처럼 같은 소리만 길게 이어집니다 (알아들을 수 없는 말)."
+   ],
+   [
+    161,
+    "2분 40초쯤 \"meridians are the carbo-truckle\" 같은 뜻을 알 수 없는 문장을 말합니다 (알아들을 수 없는 말)."
+   ],
+   [
+    650,
+    "10분 50초쯤 \"Here's another way, routines help. Give structure not stress. Order instead of chaos.\"처럼 상대 이야기와 별개로 강의하듯 말합니다 (상대 말 무시)."
+   ],
+   [
+    1048,
+    "17분 반쯤 \"Welcome back, everybody. Episode five already.\" 하며 갑자기 방송을 시작합니다 (주제와 무관한 말)."
+   ],
+   [
+    1154,
+    "19분 15초쯤 \"Who were your favorite characters from anime growing up?\" 하며 음식 이야기와 무관한 질문을 던집니다 (주제와 무관한 말). 끝까지 이어집니다 (20:00 종료)."
+   ]
+  ],
+  "end_s": 1200,
+  "n_lines": 39
+ },
  "c3_haru-4b_iap": {
   "headline": "처음 3분 반쯤은 짧게 대답하지만 이후 상대 문장을 따라 하고, 10분 반쯤부터는 샐러드 강의를 합니다",
   "points": [
@@ -1260,6 +1314,33 @@
   ],
   "end_s": 1200,
   "n_lines": 101
+ },
+ "c3_nemotron-voicechat_drp": {
+  "headline": "6분쯤부터 추상적인 긴 말로 흐르고, 11분 40초쯤부터 같은 말 반복과 알아들을 수 없는 말이 나오며 17분쯤 작별 인사가 나옵니다",
+  "points": [
+   [
+    3,
+    "처음 5분 넘게는 빵집, 책, 퍼즐 이야기에 맞게 짧게 받아주며 자연스럽게 대화합니다."
+   ],
+   [
+    366,
+    "6분쯤부터 \"What begins as an escape soon shifts toward discovery...\"처럼 상대 말보다 훨씬 긴 추상적인 말을 합니다 (주제와 무관한 말)."
+   ],
+   [
+    700,
+    "11분 40초쯤 \"I'm going to show you how to do this.\"를 계속 되풀이합니다 (자기 말 반복)."
+   ],
+   [
+    748,
+    "12분 30초쯤 \"Instill Nastalciade atindumitaaaaa...\"처럼 알아들을 수 없는 소리와 길게 끄는 소리가 나옵니다 (알아들을 수 없는 말)."
+   ],
+   [
+    1035,
+    "17분 15초쯤 \"Bye!\"가 나오고 17분 45초쯤 \"Bye.\", \"Ciao!\"가 이어집니다. 이후에도 \"Share, laugh-\" 같은 짧은 조각만 하다 끝납니다 (작별 인사)."
+   ]
+  ],
+  "end_s": 1200,
+  "n_lines": 78
  },
  "c3_nemotron-voicechat_iap": {
   "headline": "7분쯤부터 알아들을 수 없는 말이 섞이고 17분 뒤엔 문장이 끊깁니다",
