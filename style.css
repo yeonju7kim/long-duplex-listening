@@ -2,21 +2,21 @@
   --bg: #fafaf8; --card: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e4e4e0;
   --accent: #2f5bd3; --accent-soft: #e8eefc;
   --ok: #2e8b57; --warn: #c98a00; --bad: #c0392b; --quiet-bg: #f1f1ee;
-  --echo: #c0392b; --self: #b07400; --bye: #7b4fc9; --habit: #157a74;
+  --echo: #c0392b; --self: #b07400; --bye: #7b4fc9; --habit: #157a74; --split: #c2185b;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #161618; --card: #1f1f22; --text: #ececee; --muted: #9a9aa2; --line: #33333a;
     --accent: #7f9cff; --accent-soft: #263055;
     --ok: #4cc38a; --warn: #e3b341; --bad: #ff6b5e; --quiet-bg: #2a2a2e;
-    --echo: #ff6b5e; --self: #e3b341; --bye: #b99cff; --habit: #4fd1c5;
+    --echo: #ff6b5e; --self: #e3b341; --bye: #b99cff; --habit: #4fd1c5; --split: #ff7eb6;
   }
 }
 :root[data-theme="dark"] {
   --bg: #161618; --card: #1f1f22; --text: #ececee; --muted: #9a9aa2; --line: #33333a;
   --accent: #7f9cff; --accent-soft: #263055;
   --ok: #4cc38a; --warn: #e3b341; --bad: #ff6b5e; --quiet-bg: #2a2a2e;
-  --echo: #ff6b5e; --self: #e3b341; --bye: #b99cff; --habit: #4fd1c5;
+  --echo: #ff6b5e; --self: #e3b341; --bye: #b99cff; --habit: #4fd1c5; --split: #ff7eb6;
 }
 * { box-sizing: border-box; }
 body {
@@ -161,6 +161,7 @@ nav.sub button { padding: 5px 11px; font-size: 0.9rem; }
 .echo { --kind: var(--echo); }
 .self { --kind: var(--self); }
 .bye { --kind: var(--bye); }
+.split { --kind: var(--split); }
 .bubble.mistake { box-shadow: inset 3px 0 0 var(--kind); }
 .mistake-tag {
   display: inline-flex; align-items: center; gap: 4px; margin-left: 6px;
@@ -205,3 +206,15 @@ mark.habit {
 .habits[hidden] { display: none; }
 .habits b, .habits mark { color: var(--text); }
 .habits b:not(:first-child) { margin-left: 8px; }
+/* text vs. sound: the "글과 소리 함께" view and the agreement table */
+.bubble .said-label { display: block; margin-top: 4px; font-size: 0.68rem; color: var(--muted); }
+.bubble p.heard { font-style: italic; }
+.bubble.split p.heard { color: var(--split); }
+.agreement { margin-top: 8px; }
+.agreement table.agree { border-collapse: collapse; margin-top: 6px; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.agreement .agree th, .agreement .agree td { padding: 3px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.agreement .agree tr.first td { border-top: 1px solid var(--muted); }
+.agreement .agree td.num { text-align: right; }
+.agreement .agree td.low { background: color-mix(in srgb, var(--split) calc(var(--gap) * 70%), transparent); font-weight: 600; }
+.agreement .agree td.fill { background: color-mix(in srgb, var(--split) calc(var(--gap) * 40%), transparent); }
+.agreement { overflow-x: auto; }

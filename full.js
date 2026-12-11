@@ -7,6 +7,10 @@ const state = { example: 0, text: "asr" };
 const $ = id => document.getElementById(id);
 // Repeated mistakes marked by build_gemini.py on each model line: [kind, time of the line it repeats].
 const KINDS = { echo: "상대 말 따라 함", self: "자기 말 반복", bye: "작별 인사" };
+// A logged model line whose sound (Whisper on the model channel over the same span) shares
+// less than this word-level agreement with the text; scored in build_gemini.py.
+const SPLIT = 0.5;
+const splitAt = row => (row.heard || []).map(([, score]) => score !== null && score < SPLIT);
 
 function mmss(seconds) {
   const m = Math.floor(seconds / 60), s = Math.floor(seconds % 60);
@@ -80,11 +84,13 @@ function transcript() {
   const texts = {
     asr: row.asr && { user: row.asr.user, model: row.asr.model },
     log: { user: row.user, model: row.utterances },
+    // The log's model lines, each with what was actually heard; partner lines as heard.
+    both: row.heard && { user: row.asr.user, model: row.utterances },
   };
   if (!texts[state.text]) state.text = "log";
   const pick = $("tsource");
   pick.innerHTML = "";
-  for (const [key, label] of [["asr", "Whisper로 받아 적은 글"], ["log", "대화 기록"]]) {
+  for (const [key, label] of [["asr", "Whisper로 받아 적은 글"], ["log", "대화 기록"], ["both", "글과 소리 함께"]]) {
     const b = el("button", "", label);
     b.setAttribute("aria-selected", key === state.text);
     b.disabled = !texts[key];
@@ -94,10 +100,13 @@ function transcript() {
   }
   const box = $("tlines");
   box.innerHTML = "";
-  const chosen = texts[state.text], marks = (row.marks && row.marks[state.text]) || [];
+  const both = state.text === "both";
+  const chosen = texts[state.text], marks = (row.marks && row.marks[both ? "log" : state.text]) || [];
+  const split = both ? splitAt(row) : [];
   const habit = habits(chosen.model);
   lines = [...chosen.user.map(([t, text]) => ({ t, text, who: "user" })),
-           ...chosen.model.map(([t, text], i) => ({ t, text, who: "model", mark: marks[i], habit: habit.lines[i] }))]
+           ...chosen.model.map(([t, text], i) => ({ t, text, who: "model", mark: marks[i], habit: habit.lines[i],
+                                                    heard: both ? row.heard[i] : null, split: split[i] }))]
     .sort((a, b) => a.t - b.t);
   for (const line of lines) {
     line.node = el("div", "bubble seek " + line.who);
@@ -114,21 +123,39 @@ function transcript() {
       }
       line.node.append(tag);
     }
+    if (line.split) {
+      line.node.classList.add("mistake", "split");
+      const score = line.heard[1];
+      line.node.append(el("span", "mistake-tag split",
+        line.heard[0] ? `글≠소리 · 일치 ${Math.round(score * 100)}%` : "글≠소리 · 소리 없음"));
+    }
+    if (line.heard) line.node.append(el("span", "said-label", "대화 기록 (모델이 쓴 글)"));
     line.node.append(line.habit ? marked(line.text, line.habit) : el("p", "", line.text));
+    if (line.heard) {
+      line.node.append(el("span", "said-label", "실제 소리 (Whisper)"),
+                       el("p", "heard", line.heard[0] || "(들리는 말 없음)"));
+    }
     line.node.addEventListener("click", () => { audio.currentTime = Math.max(0, line.t - 0.3); audio.play(); });
     box.append(line.node);
   }
   $("transcript").hidden = false;
   habitLine(habit, chosen.model);
-  timeline(marks, chosen.model);
+  timeline(marks, chosen.model, split);
   follow(true);
 }
 
 // Where the marked lines fall in the run, as ticks under the seek bar.
-function timeline(marks, said) {
+function timeline(marks, said, split) {
   const strip = $("marks");
   strip.innerHTML = "";
   const end = current.row.end_s;
+  split.forEach((on, i) => {
+    if (!on) return;
+    const tick = el("span", "tick split");
+    tick.style.left = `${(100 * said[i][0]) / end}%`;
+    tick.title = `${mmss(said[i][0])} 글≠소리`;
+    strip.append(tick);
+  });
   marks.forEach((mark, i) => {
     if (!mark) return;
     const tick = el("span", "tick " + mark[0]);
@@ -152,6 +179,8 @@ function counts(row) {
     const n = marks.filter(m => m && m[0] === kind).length;
     if (n) node.append(el("span", "count " + kind, `${KINDS[kind]} ${n}`));
   }
+  const n = splitAt(row).filter(Boolean).length;
+  if (n) node.append(el("span", "count split", `글≠소리 ${n}`));
   const habit = habits((row.asr && row.asr.model) || row.utterances);
   for (const [side, label] of HABIT_LABELS) {
     const n = habit.lines.filter(h => h[side]).length;
@@ -282,6 +311,36 @@ $("toggle").addEventListener("click", () => { connect(); audio.paused ? audio.pl
 $("back").addEventListener("click", () => { audio.currentTime = Math.max(0, audio.currentTime - 10); });
 $("ahead").addEventListener("click", () => { audio.currentTime += 10; });
 
+// Mean text-sound agreement per model and setting, per 5 minutes (full.json "agreement").
+function agreementTable() {
+  const box = $("agreement");
+  if (!data.agreement || !data.agreement.length) return;
+  const table = el("table", "agree");
+  const head = el("tr");
+  head.append(el("th", "", "모델"), el("th", "", "설정"));
+  const bins = data.agreement[0].bins.length, size = data.agree_bin_s / 60;
+  for (let b = 0; b < bins; b++) head.append(el("th", "", `${b * size}–${(b + 1) * size}분`));
+  table.append(head);
+  let last = null;
+  for (const row of data.agreement) {
+    const tr = el("tr", row.model === last ? "" : "first");
+    tr.append(el("td", "", row.model === last ? "" : row.model), el("td", "", row.setting));
+    last = row.model;
+    row.bins.forEach((value, b) => {
+      const td = el("td", "num", value === null ? "–" : `${Math.round(value * 100)}%`);
+      if (value !== null) {
+        td.style.setProperty("--gap", (1 - value).toFixed(2));
+        td.classList.add(value < SPLIT ? "low" : "fill");
+        td.title = `${row.lines[b]}줄 평균`;
+      }
+      tr.append(td);
+    });
+    table.append(tr);
+  }
+  box.append(table);
+  box.hidden = false;
+}
+
 function render() {
   const tabs = $("tabs");
   tabs.innerHTML = "";
@@ -325,6 +384,6 @@ function render() {
 
 muteButtons();
 Promise.all([
-  fetch("full.json?v=12102100").then(r => r.json()),
-  fetch("summaries.json?v=12102100").then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-]).then(([d, s]) => { data = d; summaries = s; render(); });
+  fetch("full.json?v=12111800").then(r => r.json()),
+  fetch("summaries.json?v=12111800").then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+]).then(([d, s]) => { data = d; summaries = s; agreementTable(); render(); });

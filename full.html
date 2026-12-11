@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Long Duplex Full Replays</title>
-<link rel="stylesheet" href="style.css?v=12091300">
+<link rel="stylesheet" href="style.css?v=12111800">
 </head>
 <body>
 <header>
@@ -23,6 +23,7 @@
     <li>run을 고르면 옆에 대화가 글로 나옵니다. 기본은 실제 소리를 Whisper(large-v3)로 받아 적은 글이고, 각 run이 남긴 대화 기록으로도 바꿔 볼 수 있습니다. 글을 누르면 그 지점부터 들립니다.</li>
     <li>모델이 되풀이하는 실수는 <b>색으로 표시</b>합니다: 글에는 꼬리표, 재생 막대 아래에는 눈금, run 버튼에는 개수.
       꼬리표의 "← 시각"을 누르면 따라 하거나 반복한 원래 말을 들을 수 있습니다.</li>
+    <li><b>글과 소리 함께</b>를 고르면 모델 말마다 run이 남긴 대화 기록(모델이 쓴 글)과 실제 소리를 받아 적은 글을 위아래로 보여 줍니다. 둘이 많이 다르면(단어 일치 50% 미만) <span class="mistake-tag split">글≠소리</span> 꼬리표를 붙이고, run 버튼에 개수, 재생 막대 아래에 눈금을 표시합니다.</li>
     <li>run을 고르면 글 위에 <b>이 run의 문제 요약</b>이 나옵니다. Claude가 대화 글을 처음부터 끝까지 읽고 쓴 것이라, 목소리나 소리에서만 드러나는 문제는 빠질 수 있습니다.</li>
   </ul>
   <details class="legend">
@@ -43,6 +44,10 @@
       <dt><mark class="habit">같은 시작 · 같은 끝</mark></dt><dd>모델 말의 첫 두 단어, 또는 마지막 문장의 끝 세 단어가 그 run에서 4줄 이상, 모델 말의 10% 이상과 똑같음 (예: "Yeah, it's…"로 시작, "…feel free to ask"로 끝남). 글에서는 그 부분에 색이 칠해지고, 글 위에 자주 쓰는 문구와 줄 수가 나옵니다</dd>
     </dl>
     <p class="note">단어만 비교하는 자동 표시라 거칩니다. 4단어 미만의 짧은 말은 따라 하기·반복으로 세지 않고, 뜻은 맞지만 엉뚱한 말이나 알아들을 수 없는 말은 잡지 못합니다.</p>
+  </details>
+  <details id="agreement" class="legend agreement" hidden>
+    <summary>글과 소리가 얼마나 맞나 (모델 · 설정별, 5분 단위)</summary>
+    <p class="note">모델이 쓴 글(대화 기록)과 실제로 낸 소리(Whisper로 받아 적은 글)의 단어 일치율을 주제 3개에 걸쳐 평균했습니다. 100%면 쓴 대로 말한 것이고, 낮을수록 글과 소리가 갈라진 것입니다. 50% 미만은 빨갛게 칠했습니다. BayLing과 MiniCPM은 대화 기록이 원래 소리와 잘 맞지 않는 모델이라 처음부터 낮게 나옵니다. 3단어 미만인 줄은 빼고, 칸에 마우스를 올리면 줄 수가 나옵니다.</p>
   </details>
 </header>
 
@@ -78,6 +83,6 @@
     <span id="mute"></span>
   </div>
 </div>
-<script src="full.js?v=12102100"></script>
+<script src="full.js?v=12111800"></script>
 </body>
 </html>
