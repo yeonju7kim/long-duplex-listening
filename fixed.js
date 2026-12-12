@@ -3,6 +3,7 @@ const METRICS = {
   off: ["뜬금없음", "말한 턴 중 뜬금없는 대답 비율 (높을수록 나쁨)"],
   wrong: ["잘못된 대답 전체", "말한 턴 중 맞는 답이 아닌 비율: 뜬금없음 + 따라 함 + 반복 + 작별 인사 (높을수록 나쁨)"],
   silent: ["무응답", "전체 턴 중 아무 말도 안 한 비율 (높을수록 나쁨)"],
+  bye: ["작별 인사율", "전체 턴 중 자동 규칙이 작별 표현으로 판정한 비율 (높을수록 나쁨; 'take care' 같은 표현은 실제 작별이 아닐 수도 있음)"],
   quiz: ["퀴즈 정답률", "퀴즈 중 정답 단어를 말한 비율 (높을수록 좋음)"],
 };
 const LAP_LENGTH = 10;  // blocks per lap; positions 11-20 are the second lap
@@ -21,7 +22,9 @@ function mmss(seconds) {
 }
 
 function pct(value) {
-  return value === null || value === undefined ? "–" : `${Math.round(value * 100)}%`;
+  if (value === null || value === undefined) return "–";
+  const percent = value * 100;
+  return `${percent > 0 && percent < 10 ? percent.toFixed(1) : Math.round(percent)}%`;
 }
 
 function mean(values) {
@@ -56,7 +59,7 @@ function renderTables() {
     for (let pos = 1; pos <= count; pos++) {
       head.append(el("th", pos === LAP_LENGTH + 1 ? "lap2" : "", String(pos)));
     }
-    head.append(el("th", "", "처음 2구간"), el("th", "", "마지막 2구간"));
+    head.append(el("th", "", "전체"), el("th", "", "처음 2구간"), el("th", "", "마지막 2구간"));
     table.append(head);
     for (const row of rows) {
       const tr = el("tr");
@@ -71,9 +74,10 @@ function renderTables() {
         }
         tr.append(td);
       }
+      const overall = row.overall ? row.overall[metric] : mean(row.positions.map((c) => c[metric]));
       const early = mean(row.positions.slice(0, 2).map((c) => c[metric]));
       const late = mean(row.positions.slice(-2).map((c) => c[metric]));
-      tr.append(el("td", "late", pct(early)), el("td", "late", pct(late)));
+      tr.append(el("td", "late", pct(overall)), el("td", "late", pct(early)), el("td", "late", pct(late)));
       table.append(tr);
     }
     scroll.append(table);
@@ -104,7 +108,9 @@ function renderRuns() {
     box.append(el("div", "group", data.families[family]));
     for (const run of runs) {
       const off = run.turns.filter((t) => t.label === "off").length;
-      const button = el("button", "", `샘플 ${run.sample} · 뜬금 ${off}`);
+      const bye = run.turns.filter((t) => t.label === "bye").length;
+      const byeText = bye ? ` · 작별 ${bye}` : "";
+      const button = el("button", "", `샘플 ${run.sample} · 뜬금 ${off}${byeText}`);
       button.setAttribute("aria-pressed", current === run.name);
       button.onclick = () => select(run);
       box.append(button);
