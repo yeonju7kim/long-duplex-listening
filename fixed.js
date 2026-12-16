@@ -174,6 +174,27 @@ function select(run) {
 function renderDiagnosticRuns(box) {
   for (const example of data.diagnostics || []) {
     box.append(el("div", "group", example.label));
+    const rows = (example.models || []).flatMap((group) => group.rows || []);
+    if (rows.some((row) => row.metrics)) {
+      const scroll = el("div", "fx-table-scroll");
+      const table = el("table", "fx");
+      const head = el("tr");
+      for (const label of ["모델 · 설정", "잘못된 대답 전체", "무응답", "작별 인사율", "퀴즈 정답률"]) {
+        head.append(el("th", "", label));
+      }
+      table.append(head);
+      for (const row of rows) {
+        const tr = el("tr");
+        tr.append(el("td", "", `${row.model} · ${row.setting}`));
+        for (const key of ["wrong", "silent", "bye", "quiz"]) {
+          const value = row.metrics && row.metrics[key];
+          tr.append(el("td", "", value ? `${pct(value.rate)} (${value.n}/${value.d})` : "–"));
+        }
+        table.append(tr);
+      }
+      scroll.append(table);
+      box.append(scroll);
+    }
     for (const group of example.models || []) {
       for (const row of group.rows || []) {
         const button = el("button", "", `${row.model} · ${row.setting}`);
@@ -194,6 +215,32 @@ function selectDiagnostic(run) {
   document.getElementById("player").hidden = false;
   const box = document.getElementById("turns");
   box.replaceChildren();
+  if (run.turns && run.turns.length) {
+    for (const turn of run.turns) {
+      if (turn.i % (8 * LAP_LENGTH) === 0) {
+        box.append(el("h3", "", `${turn.lap || 1}바퀴째`));
+      }
+      const row = el("div", "fx-turn" + (turn.i % 8 === 0 ? " block-start" : ""));
+      row.append(el("span", "t", mmss(turn.t)));
+      const q = el("span", "q");
+      if (turn.kind === "quiz") q.append(el("span", "tag quiz", "퀴즈"));
+      q.append(document.createTextNode(turn.q));
+      row.append(q);
+      const a = el("span", "a");
+      a.append(el("span", `tag ${turn.label}`, data.labels[turn.label]));
+      if (turn.kind === "quiz") {
+        a.append(el("span", "tag quiz", turn.correct ? `정답 ✓ (${turn.expected})` : `오답 ✗ (정답: ${turn.expected})`));
+      }
+      a.append(document.createTextNode(turn.a || "(말 없음)"));
+      row.append(el("span", "t", ""), a);
+      if (turn.native && turn.native.trim() !== (turn.a || "").trim()) {
+        row.append(el("span", "t", ""), el("span", "native", `모델 기록: ${turn.native}`));
+      }
+      row.onclick = () => { audio.currentTime = Number(turn.t); audio.play(); };
+      box.append(row);
+    }
+    return;
+  }
   const answers = run.utterances || [];
   let answerIndex = 0;
   for (const [at, question] of run.user || []) {
