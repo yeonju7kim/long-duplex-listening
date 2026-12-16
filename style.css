@@ -78,7 +78,6 @@ th.setting .chain {
 
 .footer { padding-bottom: 40px; }
 .note { color: var(--muted); }
-.example-note { max-width: 1240px; margin: 4px auto 0; padding: 0 16px; }
 .export { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .export input { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--text); }
 .export button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }

@@ -352,9 +352,6 @@ function render() {
   });
 
   const example = data.examples[state.example];
-  const exampleNote = $("example-note");
-  exampleNote.textContent = example.note || "";
-  exampleNote.hidden = !example.note;
   const main = $("runs");
   main.innerHTML = "";
   for (const group of example.models) {
