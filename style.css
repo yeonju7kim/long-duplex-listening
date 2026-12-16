@@ -158,8 +158,6 @@ nav.sub button { padding: 5px 11px; font-size: 0.9rem; }
 .transcript-head nav { padding: 10px 12px; max-width: none; }
 .transcript .messages { max-height: none; flex: 1; position: relative; }
 /* repeated mistakes on the model's lines, run buttons and the seek bar */
-.off { --kind: var(--bad); }
-.silent { --kind: var(--muted); }
 .echo { --kind: var(--echo); }
 .self { --kind: var(--self); }
 .bye { --kind: var(--bye); }
@@ -178,7 +176,6 @@ nav.sub button { padding: 5px 11px; font-size: 0.9rem; }
 }
 .counts { display: flex; flex-wrap: wrap; gap: 4px; }
 .count { font-size: 0.7rem; font-weight: 600; color: var(--kind); background: var(--card); border-radius: 4px; padding: 0 5px; }
-.count.zero { opacity: 0.55; }
 .marks { position: relative; height: 10px; margin: 2px 8px 0; background: var(--quiet-bg); border-radius: 3px; cursor: pointer; }
 .marks[hidden] { display: none; }
 .marks .tick { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--kind); }

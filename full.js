@@ -5,11 +5,8 @@ const mute = { user: false, model: false };
 let graph = null, data = null, current = null, lines = [], summaries = {};
 const state = { example: 0, text: "asr" };
 const $ = id => document.getElementById(id);
-// Problems marked on each model line: [kind, time of the line it repeats].
-const KINDS = {
-  off: "뜬금없음", silent: "무응답", echo: "상대 말 따라 함",
-  self: "자기 말 반복", bye: "작별 인사",
-};
+// Repeated mistakes marked by build_gemini.py on each model line: [kind, time of the line it repeats].
+const KINDS = { echo: "상대 말 따라 함", self: "자기 말 반복", bye: "작별 인사" };
 // A logged model line whose sound (Whisper on the model channel over the same span) shares
 // less than this word-level agreement with the text; scored in build_gemini.py.
 const SPLIT = 0.5;
@@ -109,9 +106,7 @@ function transcript() {
   const habit = habits(chosen.model);
   lines = [...chosen.user.map(([t, text]) => ({ t, text, who: "user" })),
            ...chosen.model.map(([t, text], i) => ({ t, text, who: "model", mark: marks[i], habit: habit.lines[i],
-                                                    heard: both ? row.heard[i] : null, split: split[i] })),
-           ...(row.silent_turns || []).map(t => ({ t, text: "(말 없음)", who: "model",
-                                                   mark: ["silent", null], habit: null }))]
+                                                    heard: both ? row.heard[i] : null, split: split[i] }))]
     .sort((a, b) => a.t - b.t);
   for (const line of lines) {
     line.node = el("div", "bubble seek " + line.who);
@@ -168,12 +163,6 @@ function timeline(marks, said, split) {
     tick.title = `${mmss(said[i][0])} ${KINDS[mark[0]]}`;
     strip.append(tick);
   });
-  for (const at of current.row.silent_turns || []) {
-    const tick = el("span", "tick silent");
-    tick.style.left = `${(100 * at) / end}%`;
-    tick.title = `${mmss(at)} ${KINDS.silent}`;
-    strip.append(tick);
-  }
   strip.hidden = !strip.childElementCount;
 }
 $("marks").addEventListener("click", e => {
@@ -186,16 +175,9 @@ $("marks").addEventListener("click", e => {
 function counts(row) {
   const marks = (row.marks && (row.marks.asr || row.marks.log)) || [];
   const node = el("span", "counts");
-  if (row.quality_counts) {
-    for (const kind of Object.keys(KINDS)) {
-      const n = Number(row.quality_counts[kind] || 0);
-      node.append(el("span", `count ${kind}${n ? "" : " zero"}`, `${KINDS[kind]} ${n}`));
-    }
-  } else {
-    for (const kind of Object.keys(KINDS)) {
-      const n = marks.filter(m => m && m[0] === kind).length;
-      if (n) node.append(el("span", "count " + kind, `${KINDS[kind]} ${n}`));
-    }
+  for (const kind of Object.keys(KINDS)) {
+    const n = marks.filter(m => m && m[0] === kind).length;
+    if (n) node.append(el("span", "count " + kind, `${KINDS[kind]} ${n}`));
   }
   const n = splitAt(row).filter(Boolean).length;
   if (n) node.append(el("span", "count split", `글≠소리 ${n}`));
@@ -402,6 +384,6 @@ function render() {
 
 muteButtons();
 Promise.all([
-  fetch("full.json?v=12162310").then(r => r.json()),
+  fetch("full.json?v=12162235").then(r => r.json()),
   fetch("summaries.json?v=12111800").then(r => (r.ok ? r.json() : {})).catch(() => ({})),
 ]).then(([d, s]) => { data = d; summaries = s; agreementTable(); render(); });
