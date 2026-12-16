@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Long Duplex Full Replays</title>
-<link rel="stylesheet" href="style.css?v=12111800">
+<link rel="stylesheet" href="style.css?v=12162310">
 </head>
 <body>
 <header>
@@ -38,6 +38,8 @@
   <details class="legend">
     <summary>실수 표시가 뜻하는 것</summary>
     <dl>
+      <dt><span class="mistake-tag off">뜬금없음</span></dt><dd>직전 상대 발화와 앞선 문맥 모두에 연결되지 않는 답변. 현재 Prompt pin 3분 run은 턴별 대화 기록을 엄격하게 검토해 표시하며, 어색한 표현이나 약한 조언만으로는 뜬금없음으로 세지 않습니다</dd>
+      <dt><span class="mistake-tag silent">무응답</span></dt><dd>상대가 말한 뒤 제한 시간 동안 모델 음성이 나오지 않음</dd>
       <dt><span class="mistake-tag echo">상대 말 따라 함</span></dt><dd>모델 말의 단어 60% 이상이 25초 안에 상대가 한 말에 같은 순서로 들어 있음 (받아 적기에서 한두 단어가 달라도 셈)</dd>
       <dt><span class="mistake-tag self">자기 말 반복</span></dt><dd>3분 안에 모델이 한 말(최근 6개) 중 하나와 60% 이상 같음</dd>
       <dt><span class="mistake-tag bye">작별 인사</span></dt><dd>bye, take care, until next time 같은 작별 표현이 들어 있음</dd>
@@ -83,6 +85,6 @@
     <span id="mute"></span>
   </div>
 </div>
-<script src="full.js?v=12162250"></script>
+<script src="full.js?v=12162310"></script>
 </body>
 </html>
