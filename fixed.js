@@ -7,6 +7,7 @@ const METRICS = {
   quiz: ["퀴즈 정답률", "퀴즈 중 정답 단어를 말한 비율 (높을수록 좋음)"],
 };
 const LAP_LENGTH = 10;  // blocks per lap; positions 11-20 are the second lap
+const DIAGNOSTIC_SETTING = "system_prompt_fixed";
 let data, metric = "off", setting = null, current = null;
 
 function el(tag, cls, text) {
@@ -88,19 +89,38 @@ function renderTables() {
 function renderFilter() {
   const box = document.getElementById("filter");
   box.replaceChildren();
-  for (const [key, label] of Object.entries(data.settings)) {
+  const settings = Object.entries(data.settings);
+  if ((data.diagnostics || []).length) settings.push([DIAGNOSTIC_SETTING, "System prompt 고정"]);
+  for (const [key, label] of settings) {
+    if (key === DIAGNOSTIC_SETTING) {
+      const button = el("button", "", label);
+      button.setAttribute("aria-pressed", key === setting);
+      button.onclick = () => { setting = key; current = null; renderFilter(); renderRuns(); };
+      box.append(button);
+      continue;
+    }
     if (!data.runs.some((run) => run.setting === key)) continue;
     setting = setting || key;
     const button = el("button", "", label);
     button.setAttribute("aria-pressed", key === setting);
-    button.onclick = () => { setting = key; renderFilter(); renderRuns(); };
+    button.onclick = () => { setting = key; current = null; renderFilter(); renderRuns(); };
     box.append(button);
   }
 }
 
 function renderRuns() {
   const box = document.getElementById("runs");
+  const note = document.getElementById("run-note");
   box.replaceChildren();
+  document.getElementById("player").hidden = true;
+  document.getElementById("turns").replaceChildren();
+  if (setting === DIAGNOSTIC_SETTING) {
+    note.textContent = "같은 상담·퀴즈 녹음을 들려준 별도 진단입니다. Gemini 자유 대화가 아니며 위 표의 집계에는 섞지 않습니다.";
+    note.hidden = false;
+    renderDiagnosticRuns(box);
+    return;
+  }
+  note.hidden = true;
   for (const family of Object.keys(data.families)) {
     const runs = data.runs.filter((run) => run.family === family && run.setting === setting)
       .sort((a, b) => a.sample - b.sample);
@@ -151,27 +171,28 @@ function select(run) {
   }
 }
 
-function renderDiagnostics() {
-  const box = document.getElementById("diagnostic-runs");
-  box.replaceChildren();
+function renderDiagnosticRuns(box) {
   for (const example of data.diagnostics || []) {
     box.append(el("div", "group", example.label));
     for (const group of example.models || []) {
       for (const row of group.rows || []) {
         const button = el("button", "", `${row.model} · ${row.setting}`);
+        button.setAttribute("aria-pressed", current === row.full);
         button.onclick = () => selectDiagnostic(row);
         box.append(button);
       }
     }
-    if (example.note) box.append(el("p", "fx-note", example.note));
   }
 }
 
 function selectDiagnostic(run) {
-  const audio = document.getElementById("diagnostic-audio");
+  current = run.full;
+  renderFilter();
+  renderRuns();
+  const audio = document.getElementById("audio");
   audio.src = run.full;
-  document.getElementById("diagnostic-player").hidden = false;
-  const box = document.getElementById("diagnostic-turns");
+  document.getElementById("player").hidden = false;
+  const box = document.getElementById("turns");
   box.replaceChildren();
   const answers = run.utterances || [];
   let answerIndex = 0;
@@ -198,5 +219,4 @@ fetch("fixed.json?" + Date.now()).then((r) => r.json()).then((json) => {
   renderTables();
   renderFilter();
   renderRuns();
-  renderDiagnostics();
 });
