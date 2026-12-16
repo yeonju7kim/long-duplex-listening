@@ -77,7 +77,7 @@ function renderTables() {
       }
       const overall = row.overall ? row.overall[metric] : mean(row.positions.map((c) => c[metric]));
       const early = mean(row.positions.slice(0, 2).map((c) => c[metric]));
-      const late = mean(row.positions.slice(-2).map((c) => c[metric]));
+      const late = mean((row.late_positions || row.positions.slice(-2)).map((c) => c[metric]));
       tr.append(el("td", "late", pct(overall)), el("td", "late", pct(early)), el("td", "late", pct(late)));
       table.append(tr);
     }
@@ -120,7 +120,8 @@ function renderRuns() {
     renderDiagnosticRuns(box);
     return;
   }
-  note.hidden = true;
+  note.textContent = "Prompt 고정은 모델별 1회 20분 결과입니다. 관측하지 않은 구간은 –로 표시하고, 마지막 2구간은 완료한 블록 중 마지막 두 개입니다.";
+  note.hidden = !setting.startsWith("prompt_anchor");
   for (const family of Object.keys(data.families)) {
     const runs = data.runs.filter((run) => run.family === family && run.setting === setting)
       .sort((a, b) => a.sample - b.sample);
