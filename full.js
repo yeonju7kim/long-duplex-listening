@@ -384,6 +384,6 @@ function render() {
 
 muteButtons();
 Promise.all([
-  fetch("full.json?v=12162135").then(r => r.json()),
+  fetch("full.json?v=12162235").then(r => r.json()),
   fetch("summaries.json?v=12111800").then(r => (r.ok ? r.json() : {})).catch(() => ({})),
 ]).then(([d, s]) => { data = d; summaries = s; agreementTable(); render(); });

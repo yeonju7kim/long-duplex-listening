@@ -151,6 +151,44 @@ function select(run) {
   }
 }
 
+function renderDiagnostics() {
+  const box = document.getElementById("diagnostic-runs");
+  box.replaceChildren();
+  for (const example of data.diagnostics || []) {
+    box.append(el("div", "group", example.label));
+    for (const group of example.models || []) {
+      for (const row of group.rows || []) {
+        const button = el("button", "", `${row.model} · ${row.setting}`);
+        button.onclick = () => selectDiagnostic(row);
+        box.append(button);
+      }
+    }
+    if (example.note) box.append(el("p", "fx-note", example.note));
+  }
+}
+
+function selectDiagnostic(run) {
+  const audio = document.getElementById("diagnostic-audio");
+  audio.src = run.full;
+  document.getElementById("diagnostic-player").hidden = false;
+  const box = document.getElementById("diagnostic-turns");
+  box.replaceChildren();
+  const answers = run.utterances || [];
+  let answerIndex = 0;
+  for (const [at, question] of run.user || []) {
+    while (answerIndex < answers.length && Number(answers[answerIndex][0]) < Number(at) - 0.001) {
+      answerIndex += 1;
+    }
+    const answer = answerIndex < answers.length && Math.abs(Number(answers[answerIndex][0]) - Number(at)) < 0.001
+      ? answers[answerIndex++][1] : "(말 없음)";
+    const row = el("div", "fx-turn");
+    row.append(el("span", "t", mmss(at)), el("span", "q", question));
+    row.append(el("span", "t", ""), el("span", "a", answer));
+    row.onclick = () => { audio.currentTime = Number(at); audio.play(); };
+    box.append(row);
+  }
+}
+
 fetch("fixed.json?" + Date.now()).then((r) => r.json()).then((json) => {
   data = json;
   const running = data.progress.running.length ? ` · 지금 도는 중: ${data.progress.running.join(", ")}` : "";
@@ -160,4 +198,5 @@ fetch("fixed.json?" + Date.now()).then((r) => r.json()).then((json) => {
   renderTables();
   renderFilter();
   renderRuns();
+  renderDiagnostics();
 });
