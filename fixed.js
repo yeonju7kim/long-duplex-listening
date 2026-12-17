@@ -94,7 +94,6 @@ function renderFilter() {
   const box = document.getElementById("filter");
   box.replaceChildren();
   const settings = Object.entries(data.settings);
-  if ((data.diagnostics || []).length) settings.push([DIAGNOSTIC_SETTING, "Prompt 고정 · 20분"]);
   for (const [key, label] of settings) {
     if (key === DIAGNOSTIC_SETTING) {
       const button = el("button", "", label);
@@ -140,6 +139,9 @@ function renderRuns() {
       button.onclick = () => select(run);
       box.append(button);
     }
+  }
+  if (setting === "prompt_anchor" && (data.diagnostics || []).length) {
+    renderDiagnosticRuns(box);
   }
 }
 
