@@ -134,14 +134,11 @@ function renderRuns() {
       const off = run.turns.filter((t) => t.label === "off").length;
       const bye = run.turns.filter((t) => t.label === "bye").length;
       const byeText = bye ? ` · 작별 ${bye}` : "";
-      const button = el("button", "", `샘플 ${run.sample} · 뜬금 ${off}${byeText}`);
+      const button = el("button", "", run.assessment_pending ? `샘플 ${run.sample} · 판정 준비 중` : `샘플 ${run.sample} · 뜬금 ${off}${byeText}`);
       button.setAttribute("aria-pressed", current === run.name);
       button.onclick = () => select(run);
       box.append(button);
     }
-  }
-  if (setting === "prompt_anchor" && (data.diagnostics || []).length) {
-    renderDiagnosticRuns(box);
   }
 }
 
