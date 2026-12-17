@@ -33,6 +33,8 @@
   .tag.ok { background: var(--ok); } .tag.off { background: var(--off); } .tag.silent { background: var(--silent); }
   .tag.echo { background: var(--echo); } .tag.self { background: var(--self); } .tag.bye { background: var(--bye); }
   .tag.quiz { background: transparent; color: inherit; border: 1px solid currentColor; }
+  .tag.off, .tag.silent, .tag.bye, .tag.echo, .tag.self, .tag.quiz-wrong { background: var(--off); color: #fff; }
+  .fx-turn.error { border-left: 3px solid var(--off); background: rgba(var(--cell), .07); }
   .fx-turn.block-start { border-top: 2px solid rgba(127,127,127,.45); }
 </style>
 </head>
@@ -77,6 +79,6 @@
   <div id="player" class="fx-player" hidden><audio id="audio" controls preload="none"></audio></div>
   <div id="turns"></div>
 </div>
-<script src="fixed.js?v=1217-prompt-quiz"></script>
+<script src="fixed.js?v=1217-quiz-labels"></script>
 </body>
 </html>

@@ -33,6 +33,10 @@ function mean(values) {
   return kept.length ? kept.reduce((a, b) => a + b, 0) / kept.length : null;
 }
 
+function errorClass(turn) {
+  return turn.label !== "ok" || (turn.kind === "quiz" && turn.correct === false) ? " error" : "";
+}
+
 function renderMetrics() {
   const box = document.getElementById("metrics");
   box.replaceChildren();
@@ -151,7 +155,7 @@ function select(run) {
     if (turn.i % (8 * LAP_LENGTH) === 0) {
       box.append(el("h3", "", `${turn.lap || 1}바퀴째`));
     }
-    const row = el("div", "fx-turn" + (turn.i % 8 === 0 ? " block-start" : ""));
+    const row = el("div", "fx-turn" + errorClass(turn) + (turn.i % 8 === 0 ? " block-start" : ""));
     row.append(el("span", "t", mmss(turn.t)));
     const q = el("span", "q");
     if (turn.kind === "quiz") q.append(el("span", "tag quiz", "퀴즈"));
@@ -160,7 +164,7 @@ function select(run) {
     const a = el("span", "a");
     a.append(el("span", `tag ${turn.label}`, data.labels[turn.label]));
     if (turn.kind === "quiz") {
-      a.append(el("span", "tag quiz", turn.correct ? `정답 ✓ (${turn.expected})` : `오답 ✗ (정답: ${turn.expected})`));
+      a.append(el("span", turn.correct ? "tag quiz" : "tag quiz-wrong", turn.correct ? `정답 ✓ (${turn.expected})` : `잘못된 대답 ✗ (정답: ${turn.expected})`));
     }
     a.append(document.createTextNode(turn.a || "(말 없음)"));
     row.append(el("span", "t", ""), a);
@@ -176,6 +180,7 @@ function renderDiagnosticRuns(box) {
   for (const example of data.diagnostics || []) {
     box.append(el("div", "group", example.label));
     if (example.note) box.append(el("p", "fx-note", example.note));
+    box.append(el("p", "fx-note", "빨간 표시: 뜬금없는 답·따라 함·반복·무응답·작별 인사 또는 퀴즈 오답. 음성 전사와 자동 판정 기준이며 오류가 있을 수 있습니다."));
     const rows = (example.models || []).flatMap((group) => group.rows || []);
     if (rows.some((row) => row.metrics)) {
       const scroll = el("div", "fx-table-scroll");
@@ -200,6 +205,7 @@ function renderDiagnosticRuns(box) {
     for (const group of example.models || []) {
       for (const row of group.rows || []) {
         const button = el("button", "", `${row.model} · ${row.setting}`);
+        if (!row.turns) button.textContent += " · 판정 준비 중";
         button.setAttribute("aria-pressed", current === row.full);
         button.onclick = () => selectDiagnostic(row);
         box.append(button);
@@ -222,7 +228,7 @@ function selectDiagnostic(run) {
       if (turn.i % (8 * LAP_LENGTH) === 0) {
         box.append(el("h3", "", `${turn.lap || 1}바퀴째`));
       }
-      const row = el("div", "fx-turn" + (turn.i % 8 === 0 ? " block-start" : ""));
+      const row = el("div", "fx-turn" + errorClass(turn) + (turn.i % 8 === 0 ? " block-start" : ""));
       row.append(el("span", "t", mmss(turn.t)));
       const q = el("span", "q");
       if (turn.kind === "quiz") q.append(el("span", "tag quiz", "퀴즈"));
@@ -231,7 +237,7 @@ function selectDiagnostic(run) {
       const a = el("span", "a");
       a.append(el("span", `tag ${turn.label}`, data.labels[turn.label]));
       if (turn.kind === "quiz") {
-        a.append(el("span", "tag quiz", turn.correct ? `정답 ✓ (${turn.expected})` : `오답 ✗ (정답: ${turn.expected})`));
+        a.append(el("span", turn.correct ? "tag quiz" : "tag quiz-wrong", turn.correct ? `정답 ✓ (${turn.expected})` : `잘못된 대답 ✗ (정답: ${turn.expected})`));
       }
       a.append(document.createTextNode(turn.a || "(말 없음)"));
       row.append(el("span", "t", ""), a);
