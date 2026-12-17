@@ -90,7 +90,7 @@ function renderFilter() {
   const box = document.getElementById("filter");
   box.replaceChildren();
   const settings = Object.entries(data.settings);
-  if ((data.diagnostics || []).length) settings.push([DIAGNOSTIC_SETTING, "System prompt 고정"]);
+  if ((data.diagnostics || []).length) settings.push([DIAGNOSTIC_SETTING, "Prompt 고정 · 20분"]);
   for (const [key, label] of settings) {
     if (key === DIAGNOSTIC_SETTING) {
       const button = el("button", "", label);
@@ -175,6 +175,7 @@ function select(run) {
 function renderDiagnosticRuns(box) {
   for (const example of data.diagnostics || []) {
     box.append(el("div", "group", example.label));
+    if (example.note) box.append(el("p", "fx-note", example.note));
     const rows = (example.models || []).flatMap((group) => group.rows || []);
     if (rows.some((row) => row.metrics)) {
       const scroll = el("div", "fx-table-scroll");
