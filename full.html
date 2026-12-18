@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Long Duplex Full Replays</title>
 <link rel="stylesheet" href="style.css?v=12111800">
-<link rel="stylesheet" href="audio_review.css?v=1">
+<link rel="stylesheet" href="audio_review.css?v=2">
 </head>
 <body>
 <header>
@@ -24,7 +24,7 @@
     <li>run을 고르면 옆에 대화가 글로 나옵니다. 기본은 실제 소리를 Whisper(large-v3)로 받아 적은 글이고, 각 run이 남긴 대화 기록으로도 바꿔 볼 수 있습니다. 글을 누르면 그 지점부터 들립니다.</li>
     <li>모델이 되풀이하는 실수는 <b>색으로 표시</b>합니다: 글에는 꼬리표, 재생 막대 아래에는 눈금, run 버튼에는 개수.
       꼬리표의 "← 시각"을 누르면 따라 하거나 반복한 원래 말을 들을 수 있습니다.</li>
-    <li><b>글과 소리 함께</b>를 고르면 모델 말마다 run이 남긴 대화 기록(모델이 쓴 글)과 실제 소리를 받아 적은 글을 위아래로 보여 줍니다. 둘이 많이 다르면(단어 일치 50% 미만) <span class="mistake-tag split">글≠소리</span> 꼬리표를 붙이고, run 버튼에 개수, 재생 막대 아래에 눈금을 표시합니다.</li>
+    <li><b>글과 소리 함께</b>를 고르면 모델 말마다 run이 남긴 대화 기록(모델이 쓴 글)과 실제 소리를 받아 적은 글을 위아래로 보여 줍니다. 줄별 시각으로 대략 맞춘 두 글이 다르면(단어 일치 50% 미만) <span class="mistake-tag split">글≠소리</span> 꼬리표를 붙이고, run 버튼에 개수, 재생 막대 아래에 눈금을 표시합니다. 문장 경계가 어긋난 경우도 포함될 수 있으므로, 아래 음성 분석의 재검증 후보와 구분해 봐 주세요.</li>
     <li><b>음성 분석</b>에서 발음·명료도 저하, 음색 변화, 글·소리 불일치 의심 구간을 따로 확인할 수 있습니다. 시각을 누르면 해당 음성을 듣습니다. 자동 탐지 후보이며 청취 확정 판정은 아닙니다.</li>
     <li>run을 고르면 글 위에 <b>이 run의 문제 요약</b>이 나옵니다. Claude가 대화 글을 처음부터 끝까지 읽고 쓴 것이라, 목소리나 소리에서만 드러나는 문제는 빠질 수 있습니다.</li>
   </ul>
@@ -49,7 +49,7 @@
   </details>
   <details id="agreement" class="legend agreement" hidden>
     <summary>글과 소리가 얼마나 맞나 (모델 · 설정별, 5분 단위)</summary>
-    <p class="note">모델이 쓴 글(대화 기록)과 실제로 낸 소리(Whisper로 받아 적은 글)의 단어 일치율을 주제 3개에 걸쳐 평균했습니다. 100%면 쓴 대로 말한 것이고, 낮을수록 글과 소리가 갈라진 것입니다. 50% 미만은 빨갛게 칠했습니다. BayLing과 MiniCPM은 대화 기록이 원래 소리와 잘 맞지 않는 모델이라 처음부터 낮게 나옵니다. 3단어 미만인 줄은 빼고, 칸에 마우스를 올리면 줄 수가 나옵니다.</p>
+    <p class="note">모델이 쓴 글(대화 기록)과 실제로 낸 소리(Whisper로 받아 적은 글)의 단어 일치율을 주제 3개에 걸쳐 평균했습니다. 줄별 시간 정렬로 구한 값이므로 낮은 점수에는 실제 불일치뿐 아니라 문장 경계나 응답 지연의 영향도 포함될 수 있습니다. 50% 미만은 빨갛게 칠했습니다. BayLing과 MiniCPM은 대화 기록이 원래 소리와 잘 맞지 않는 모델이라 처음부터 낮게 나옵니다. 3단어 미만인 줄은 빼고, 칸에 마우스를 올리면 줄 수가 나옵니다.</p>
   </details>
 </header>
 
@@ -86,7 +86,7 @@
     <span id="mute"></span>
   </div>
 </div>
-<script src="audio_review.js?v=1"></script>
-<script src="full.js?v=1218-audio"></script>
+<script src="audio_review.js?v=2"></script>
+<script src="full.js?v=1218-audio2"></script>
 </body>
 </html>

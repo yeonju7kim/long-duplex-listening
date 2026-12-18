@@ -25,7 +25,8 @@ window.AudioReview = (() => {
       const counts = Object.fromEntries(Object.keys(labels).map(k => [k, r.candidates.filter(c => c.kind === k).length]));
       box.append(node('p', Object.entries(labels).map(([k, v]) => `${v} ${k === "voice" && r.voice.reason ? "비교 보류" : k === "clarity" && r.clarity_baseline_confidence === null ? "비교 보류" : counts[k] + "구간"}`).join(' · '), 'audio-review-counts'));
       box.append(node('p', `분석한 녹음 ${stamp(r.duration_s)} · 에너지 기준 유음 구간 ${stamp(r.active_s)} · 비교 창 ${r.window_count}개`, 'audio-review-note'));
-      box.append(node('p', `음색 비교 가능 음성 ${stamp(r.voice.eligible_s || 0)} (${r.voice.eligible_clips}개 구간)`, 'audio-review-note'));
+      box.append(node('p', `음색용 4초 음성 확보 ${stamp(r.voice.eligible_s || 0)} (${r.voice.eligible_clips}개 구간)`, 'audio-review-note'));
+      if (r.coverage) box.append(node('p', `조건을 갖춘 유음 시간: 명료도 ${stamp(r.coverage.clarity_screen_s)} · 글·소리 ${stamp(r.coverage.mismatch_screen_s)} · 음색 ${stamp(r.coverage.voice_compared_s)}`, 'audio-review-note'));
       if (r.voice.reason) box.append(node('p', `음색 비교 보류: ${r.voice.reason === 'early voice baseline unstable' ? '초반 기준 목소리가 불안정함' : '기준 또는 연속 4초 음성이 부족함'}`, 'audio-review-note'));
       if (r.clarity_baseline_confidence === null) box.append(node('p', '발음·명료도 비교 보류: 초반 기준 음성이 부족함', 'audio-review-note'));
       if (!r.candidates.length) box.append(node('p', '현재 보수적인 자동 기준을 넘은 후보가 없습니다.'));
@@ -36,8 +37,8 @@ window.AudioReview = (() => {
         d.append(summary, jump(audio, c.start, c.end));
         if (c.baseline) d.append(jump(audio, ...c.baseline, `초반 기준 ${stamp(c.baseline[0])} 듣기`));
         const e = c.evidence;
-        if (c.kind === 'voice') d.append(node('p', `같은 녹음 초반과 음성 임베딩 거리 ${e.cosine_distance} (후보 기준 ${e.cutoff}), 연속 ${e.consecutive_clips}개 ${e.clip_s || 6}초 구간. 말투·감정·발화 내용도 영향을 줄 수 있습니다.`));
-        if (c.kind === 'clarity') d.append(node('p', `독립 전사 점수 ${e.ctc_confidence} (초반 ${e.early_baseline_confidence}), 두 전사의 단어 일치 ${Math.round(e.agreement_asrs * 100)}%. 낮은 인식 점수는 발음 오류의 증명이 아닙니다.`));
+        if (c.kind === 'voice') d.append(node('p', `같은 녹음 초반과 음성 임베딩 거리 ${e.cosine_distance} (후보 기준 ${e.cutoff}), 연속 ${e.consecutive_clips}개 ${e.clip_s || 6}초 구간. 중간에 음성이 없는 틈이 포함될 수 있습니다. 말투·감정·발화 내용도 영향을 줄 수 있습니다.`));
+        if (c.kind === 'clarity') d.append(node('p', `독립 전사 점수 ${e.ctc_confidence} (초반 ${e.early_baseline_confidence}), 두 전사의 단어 일치 ${Math.round(e.agreement_asrs * 100)}%. 인식기 오류나 언어 전환도 원인일 수 있어 발음 오류의 증명은 아닙니다.`));
         if (c.kind === 'mismatch') d.append(node('p', '같은 발화 구간의 두 전사는 서로 비슷하지만 모델 기록과 다릅니다. 기록 시각의 지연이나 경계 오류도 직접 확인해야 합니다.'));
         for (const [field, label] of [['native','모델 기록'],['whisper_exact','같은 구간 Whisper'],['ctc','독립 음성 전사']]) if (e[field]) d.append(node('p', `${label}: ${e[field]}`));
         box.append(d);
