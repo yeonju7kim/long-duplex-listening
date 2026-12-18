@@ -56,6 +56,7 @@ function start(example, model, row) {
   mark();
   summary();
   transcript();
+  AudioReview.show($("audio-review"), audio, row.full);
 }
 
 // What goes wrong in this run, written by Claude from its transcripts (summaries.json,
@@ -362,6 +363,7 @@ function render() {
       const b = el("button", "run");
       b.row = row;
       b.append(el("span", "run-name", row.setting));
+      AudioReview.badge(b, row.full);
       if (!row.complete) b.append(el("span", "when", `${mmss(row.end_s)}에 끝남`));
       b.append(counts(row));
       b.addEventListener("click", () => {

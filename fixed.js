@@ -115,6 +115,7 @@ function renderRuns() {
   const box = document.getElementById("runs");
   const note = document.getElementById("run-note");
   box.replaceChildren();
+  document.getElementById("audio-review").hidden = true;
   document.getElementById("player").hidden = true;
   document.getElementById("turns").replaceChildren();
   if (setting === DIAGNOSTIC_SETTING) {
@@ -137,6 +138,7 @@ function renderRuns() {
       const button = el("button", "", run.assessment_pending ? `샘플 ${run.sample} · 판정 준비 중` : `샘플 ${run.sample} · 뜬금 ${off}${byeText}`);
       button.setAttribute("aria-pressed", current === run.name);
       button.onclick = () => select(run);
+      AudioReview.badge(button, run.audio);
       box.append(button);
     }
   }
@@ -147,6 +149,8 @@ function select(run) {
   renderRuns();
   const audio = document.getElementById("audio");
   audio.src = run.audio;
+  document.getElementById("audio-review").hidden = false;
+  AudioReview.show(document.getElementById("audio-review"), audio, run.audio);
   document.getElementById("player").hidden = false;
   const box = document.getElementById("turns");
   box.replaceChildren();

@@ -37,6 +37,7 @@
   .fx-turn.error { border-left: 3px solid var(--off); background: rgba(var(--cell), .07); }
   .fx-turn.block-start { border-top: 2px solid rgba(127,127,127,.45); }
 </style>
+<link rel="stylesheet" href="audio_review.css?v=1">
 </head>
 <body>
 <header>
@@ -77,8 +78,10 @@
   <p id="run-note" class="fx-note" hidden></p>
   <div id="runs" class="fx-runs"></div>
   <div id="player" class="fx-player" hidden><audio id="audio" controls preload="none"></audio></div>
+  <section id="audio-review" class="audio-review" aria-label="음성 분석" hidden></section>
   <div id="turns"></div>
 </div>
-<script src="fixed.js?v=1217-standard-prompt"></script>
+<script src="audio_review.js?v=1"></script>
+<script src="fixed.js?v=1218-audio"></script>
 </body>
 </html>

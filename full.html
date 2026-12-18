@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Long Duplex Full Replays</title>
 <link rel="stylesheet" href="style.css?v=12111800">
+<link rel="stylesheet" href="audio_review.css?v=1">
 </head>
 <body>
 <header>
@@ -24,6 +25,7 @@
     <li>모델이 되풀이하는 실수는 <b>색으로 표시</b>합니다: 글에는 꼬리표, 재생 막대 아래에는 눈금, run 버튼에는 개수.
       꼬리표의 "← 시각"을 누르면 따라 하거나 반복한 원래 말을 들을 수 있습니다.</li>
     <li><b>글과 소리 함께</b>를 고르면 모델 말마다 run이 남긴 대화 기록(모델이 쓴 글)과 실제 소리를 받아 적은 글을 위아래로 보여 줍니다. 둘이 많이 다르면(단어 일치 50% 미만) <span class="mistake-tag split">글≠소리</span> 꼬리표를 붙이고, run 버튼에 개수, 재생 막대 아래에 눈금을 표시합니다.</li>
+    <li><b>음성 분석</b>에서 발음·명료도 저하, 음색 변화, 글·소리 불일치 의심 구간을 따로 확인할 수 있습니다. 시각을 누르면 해당 음성을 듣습니다. 자동 탐지 후보이며 청취 확정 판정은 아닙니다.</li>
     <li>run을 고르면 글 위에 <b>이 run의 문제 요약</b>이 나옵니다. Claude가 대화 글을 처음부터 끝까지 읽고 쓴 것이라, 목소리나 소리에서만 드러나는 문제는 빠질 수 있습니다.</li>
   </ul>
   <details class="legend">
@@ -64,6 +66,7 @@
       </details>
       <p id="habits" class="habits" hidden></p>
     </div>
+    <section id="audio-review" class="audio-review" aria-label="음성 분석"></section>
     <div id="tlines" class="messages"></div>
   </aside>
 </div>
@@ -83,6 +86,7 @@
     <span id="mute"></span>
   </div>
 </div>
-<script src="full.js?v=12162250"></script>
+<script src="audio_review.js?v=1"></script>
+<script src="full.js?v=1218-audio"></script>
 </body>
 </html>
